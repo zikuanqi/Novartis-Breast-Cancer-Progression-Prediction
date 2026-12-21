@@ -1,6 +1,6 @@
 # Python 3.11 environment used for the local experiments (Windows).
 # For CPU-only PyTorch on Windows/Linux, install it first from the CPU wheel index:
-#   python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
 numpy==2.4.6
 pandas==2.3.3
 scipy==1.17.1
@@ -9,7 +9,7 @@ scikit-learn==1.9.1
 lightgbm==4.7.0
 xgboost==3.2.0
 catboost==1.2.10
-torch==2.5.1
+torch==2.13.0
 lifelines==0.30.3
 optuna==5.1.0
 matplotlib==3.11.2
