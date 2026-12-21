@@ -1,0 +1,21 @@
+{
+  "weights": {
+    "cao_kernel_gap": 0.5,
+    "pjw_hz_clin": 0.35,
+    "pjw_hz_meas": 0.1,
+    "cao_cataft_ms": 0.05
+  },
+  "repeat_scores": [
+    0.6595930034069425,
+    0.6546744804236193,
+    0.6618156389724078
+  ],
+  "repeat_mean": 0.6586943742676565,
+  "repeat_sd": 0.0036544065321491145,
+  "mean_oof_c": 0.6596707014722606,
+  "bootstrap_95ci_mean_oof": [
+    0.6368465604974526,
+    0.6829664241643786
+  ],
+  "member_oof_spearman_mean": null
+}

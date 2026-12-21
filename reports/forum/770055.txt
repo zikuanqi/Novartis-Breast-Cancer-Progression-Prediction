@@ -1,0 +1,18 @@
+﻿Topic #770055: Why 0.71 can turn into 0.70: measuring public LB noise
+  Author: Daban Sherwani
+  Posted: 2026-12-19 09:09:19.226000
+  Votes: 1  Comments: 0
+
+Hundreds of teams sit at exactly 0.71, and a change that improves CV often comes back as 0.70. I wanted to know how much of that is just noise, so I measured it on the training data with the competition metric.
+What I found (registry data, public-sized samples of ~121 + ~201 patients):
+
+The same model can show anywhere from about 0.55 to 0.62 depending only on which patients land in the public split (sd about 0.023).
+Comparing two models on the same patients cancels much of that, but a real +0.003 gain still loses the public comparison in about 1 of 3 draws.
+With 2-decimal rounding, a model whose true public score is near 0.705 flips between 0.70 and 0.71 almost at random.
+My own case: a compact clinical Cox blend improved registry CV from 0.6422 to 0.6469 (8 of 10 folds better), yet scored 0.70 vs 0.71 for the base.
+
+Takeaways: trust repeated CV over the public LB for small changes, and pick two different final submissions. The trial half is the biggest unknown since it has no training labels.
+Notebook (plain numpy, short functions you can copy): https://www.kaggle.com/code/dabansherwani/the-0-71-wall-how-much-of-the-lb-is-noise
+I'd be interested to hear how big the noise looks for your own models.
+
+No comments

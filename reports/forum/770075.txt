@@ -1,0 +1,15 @@
+﻿Topic #770075: Almost everyone is tied at 0.71 — will the final ranking come down to luck or tie-breaking?
+  Author: xkr66666e
+  Posted: 2026-12-19 10:12:41.388000
+  Votes: 9  Comments: 0
+
+Hi everyone and competition hosts,
+Right now, the top of the Public Leaderboard is packed with dozens of teams all showing 0.71. With only 2 decimal places displayed, it is hard to tell whether two 0.71 submissions are 0.7051 vs. 0.7149, or whether small improvements are even reflected.
+Could the hosts or experienced Kagglers clarify two things?
+
+Display rounding vs. actual precision: Is the 2-decimal precision only for Public LB display (meaning both the current ordering and final Private LB still rank by full floating-point precision), or are scores literally rounded to 2 decimal places for ranking as well?
+Tie-breaking &amp; shake-up: If scores are rounded on the Private LB too, are ties broken by the unrounded score or strictly by earliest submission time? Between the 2-decimal rounding, the relatively small test set, and the STUDYTYPE=1 / STUDYTYPE=2 split, how much of the current 0.71 cluster is real separation vs. luck?
+
+Thanks in advance for any clarification or thoughts!
+
+No comments

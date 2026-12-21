@@ -1,0 +1,30 @@
+﻿Topic #770394: EDA notes: target, population, missingness and single-feature signal
+  Author: RamPurmessur
+  Posted: 2026-12-19 23:47:30.459000
+  Votes: 1  Comments: 2
+
+Sharing a quick exploratory pass over train.csv (1,146 registry patients) in case it helps others.
+Target
+606 of 1,146 patients (52.9%) progressed and 540 are censored.
+Follow-up ranges from 100 to 2,515 days. The Kaplan-Meier median PFS is about 1,108 days.
+Progression-free at day 180, 365 and 730: roughly 94%, 82% and 63%. This is conditional on surviving past Day 99.
+Population
+1,113 of 1,146 patients (97%) are Stage IV at baseline, and 1,104 (96%) are coded Caucasian, so those columns carry little signal.
+THERAPY5 is all zero in train, and THERAPY4 (chemo) covers only 15 patients.
+Several levels of ETHNIC and HISTGRAD have only a handful of patients, so their event rates are unreliable.
+HISTGRAD and ETHNIC contain 97/98/99 "unknown" codes, which I'm treating as missing.
+Missingness and coverage
+The SAE* columns are about 86% blank, since most patients have no serious adverse events.
+Patients with at least one Day-99 record: VS 98%, ECOG 91%, ECG 81%, QS1 78%, QS2 77%, PriorMED 54%, PriorRAD 52%, PriorSUR 63%.
+Single-feature signal (C-index of each column alone)
+The strongest are METALOC4 (0.567), AGEGROUP (0.446, so older means later progression) and HISTGRAD (0.535).
+Most others fall between 0.52 and 0.53. With about 300 columns tested, some of that is likely chance.
+My XGBoost Cox baseline gets a repeated-CV C-index of about 0.61 on registry data only. This ignores the trial half of the metric, so treat it as optimistic.
+Question: how are people handling the registry-to-trial shift (the trial-only alias columns and the missing ECG intervals) given there are no trial labels?
+
+Comments:
+├─ Hossein Ahmadi (2026-12-20 00:37:29.170000) [+0]
+│  Thank you, this is a useful summary. For the shift, I would start from a common feature space only. Map alias columns to one meaning where that is clear, and drop features that exist in only one so...
+  ├─ RamPurmessur (2026-12-20 01:06:26.400000) [+0]
+  │  Thanks, Hossein! Really appreciate the suggestions.
+  │  I've already moved towards a leaner feature set, dropping ECG, VS, QoL and several sparse feature groups. I also experimented with a ridge-regula...

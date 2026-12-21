@@ -1,0 +1,29 @@
+﻿[
+  {
+    "ref": 60149727,
+    "fileName": "submission.csv",
+    "date": "2026-12-20T05:30:44.973000",
+    "description": "v3: study-specific blend; CAO trial ensemble, CV-selected registry ensemble",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60149465,
+    "fileName": "submission.csv",
+    "date": "2026-12-20T05:22:48.827000",
+    "description": "v2 diagnostic: trial half only; registry constant",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.62",
+    "privateScore": ""
+  },
+  {
+    "ref": 60149145,
+    "fileName": "submission.csv",
+    "date": "2026-12-20T05:15:26.310000",
+    "description": "v1: 4-member domain-stable rank ensemble; CV 0.65869",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  }
+]

@@ -1,0 +1,34 @@
+﻿Topic #769535: Questions About How Disease Progression Is Defined
+  Author: Karl Omodt
+  Posted: 2026-12-18 04:21:01.149000
+  Votes: 0  Comments: 4
+
+Questions about disease progression
+I'm new to Kaggle and using this competition as an opportunity to learn more about predictive modeling. In reviewing the documentation, I had a few questions:
+
+How was disease progression determined? Was it based on RECIST criteria, a clinician's assessment, or something else?
+If a patient died without documented disease progression, how was that accounted for in the data?
+Were the same criteria used to determine disease progression for both the registry and clinical trial patients?
+
+My apologies if these questions have already been answered elsewhere. I'm trying to better understand the data before determining which algorithms to use.
+Thank you!
+
+Comments:
+├─ Christoph (2026-12-18 18:24:05.970000) [+2]
+│  Hi Karl,
+│  great to have you on this challenge, I hope it's a good learning opportunity for you.
+│  Here are some answers:
+│  
+│  in the clinical trial this is usually RECIST 1.1, in the real-world data the t...
+  ├─ Maximillian Apodaca (2026-12-19 18:51:32.260000) [+0]
+  │  Hi Christoph,
+  │  Thank you for clarifying the progression endpoint. I have three follow-up questions.
+  │  
+  │  For patients with PROGRESS = 0, does PROGRESSDAY represent the last adequate tumor assessment, la...
+├─ yoshitown (2026-12-18 16:09:35.723000) [+0]
+│  Following up on this — one related question: for patients with PROGRESS = 0, what date is used as the censoring time in PROGRESSDAY? Is it the last tumour assessment date, the end of the treatment ...
+  ├─ Christoph (2026-12-19 08:54:34.667000) [+0]
+  │  Hi yoshitown,
+  │  this should be the last follow-up date, but I will need to confirm.
+  │  Best,
+  │  The Novartis Competition Team

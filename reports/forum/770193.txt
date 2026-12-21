@@ -1,0 +1,14 @@
+﻿Topic #770193: Day 99 trajectory toolkit: leakage-safe features + ranking code (unofficial)
+  Author: SBDN
+  Posted: 2026-12-19 14:28:41.941000
+  Votes: 1  Comments: 0
+
+Hi everyone — I made a small unofficial toolkit for the Day 99 landmark setup and wanted to share it in case it is useful.
+Dataset: https://www.kaggle.com/datasets/sbdn1234/novartis-day-99-trajectory-toolkit-unofficial
+Starter: https://www.kaggle.com/code/sbdn1234/novartis-day-99-trajectory-starter
+What is inside: synthetic longitudinal visits (2,000 patients, Day 0-99, ECOG/EORTC/labs), leakage-safe trajectory feature code (window means, slopes, deterioration counts, EORTC x ECOG divergence), shift-aware CV helpers, C-index pairwise ranking and rank ensemble code. No patient data and no competition data — it is a synthetic benchmark with known truth, so you can test feature groups before applying them to your own CV.
+Useful when you want to test whether slopes/late-window change add signal beyond last values, or check how your CV behaves under registry-to-trial shift, before touching the real tables.
+Measured on the synthetic benchmark: trajectory features beat last-value-only by CV C-index +0.0048 and +0.0039 out-of-domain. Ablation and top-20 importance tables are included.
+Hope it helps someone. Feedback welcome.
+
+No comments

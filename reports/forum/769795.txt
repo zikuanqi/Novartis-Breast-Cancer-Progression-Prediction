@@ -1,0 +1,28 @@
+﻿Topic #769795: I scored the same model on 2,000 pretend leaderboards. It moved a lot.
+  Author: Akshay Bhuvaneswari Ramakrishnan
+  Posted: 2026-12-18 18:41:29.856000
+  Votes: 1  Comments: 2
+
+Hi everyone,
+On day one I had two quite different models, both at 0.70, and I was around 45th. The next day I was around 300th without changing anything. That made me wonder how much of the public board is skill and how much is luck, so I tried to measure it.
+I took one simple ten-feature Cox model and kept drawing new sets of registry patients, the same size as the public and private test sets. Here's what I found:
+
+The same model scored anywhere from 0.565 to 0.643 on public-sized draws (middle 90%).
+A model that was really better by about 0.006 came out ahead only 70% of the time on the public size, and 77% on the private size.
+In a pretend field of 1,208 teams, only about 21% of the public medal zone kept their place. 17% of the teams near 300th ended up with a medal.
+Just changing my fold seeds moved my CV by 0.0014, so I've stopped getting excited about gains that small.
+
+The big caveat: nobody has trial labels, so I used registry patients as stand-ins for both halves. The pretend teams are also copies of one model with random changes. So please read this as "how big could the noise be", not as a forecast for March.
+The notebook also has a small function that compares two sets of out-of-fold predictions and tells you if the difference is likely to be real: Link to the notebook !
+I'm curious about two things:
+
+How much does your CV move when you only change the fold seeds?
+Has anyone found a sensible way to stand in for the trial half?
+
+If you see a problem with how I set this up, please say so. I'd like to get it right.
+
+Comments:
+├─ Georgy Mamarin (2026-12-19 06:09:15.317000) [+0]
+│  I'd run the paired comparison within each validation fold before averaging across repeats, with the same patient bootstrap weights for each repeat. Does the resulting delta agree with the pooled OO...
+├─ Subashanan Nair (2026-12-19 03:05:20.680000) [+0]
+│  This matches what I just saw on a 3×5 repeated CV (stratified on event × time quartile) across 4 survival families. Across just 3 fold seeds, OOF C-index moved by 0.0069 for L2 Breslow CoxPH (0.617...

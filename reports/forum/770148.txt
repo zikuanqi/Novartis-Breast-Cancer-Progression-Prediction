@@ -1,0 +1,17 @@
+﻿Topic #770148: Registry-to-trial domain shift: which variable groups do you quarantine?
+  Author: SBDN
+  Posted: 2026-12-19 12:18:12.491000
+  Votes: 1  Comments: 1
+
+Three things I keep tripping over in this competition, and how I packaged my guards against them:
+
+Random CV rewards registry operations. Visit counts, questionnaire completion, structural missingness and study-specific alias columns look predictive in random splits but do not transfer to trial patients. Question: which variable groups turned out to be artefact-risk in your own splits?
+PRO score direction is easy to flip. EORTC QLQ-C30/BR23 functional and global scales are higher = better; symptom scales are higher = worse, and a scale is scored only if at least half its items are answered. Question: how much PRO signal survives the half-rule at the Day 99 landmark in your features?
+Validation should mimic the test shift. Selecting on overall CV plus a pseudo-trial CV changed my model ranking versus random CV alone. Question: does pseudo-trial CV change your ranking too?
+
+I put the reference tables behind these checks — variable-group taxonomy with domain-shift risk, EORTC/ECOG scale maps (structure and formulas only, no questionnaire text), therapy-class mapping for alias columns, landmark-safe feature recipes, and the CV protocol — in a public dataset: https://www.kaggle.com/datasets/sbdn1234/novartis-breast-cancer-progression-unofficial
+No patient or competition data is included. Corrections welcome, especially on score direction or therapy classes.
+
+Comments:
+├─ Georgy Mamarin (2026-12-19 20:26:53.363000) [+0]
+│  Refitting without questionnaire-derived features gave a mean gain of 0.0016 C-index across 29 registry stress tests. The mean was close to zero when we left out each chart profile in turn. We group...

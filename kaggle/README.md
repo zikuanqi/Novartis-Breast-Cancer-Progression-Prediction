@@ -1,0 +1,71 @@
+# Kaggle Notebook 提交
+
+竞赛要求通过 Kaggle Notebook 提交。最终 Notebook 由脚本生成：
+
+```powershell
+D:\kaggle\novartis-breastcancer\.venv\Scripts\python.exe scripts\build_kaggle_notebook.py
+```
+
+生成目录 `kaggle/novartis-breastcancer-final/` 包含：
+
+- `submission.ipynb`：自包含、离线、CPU-only 的最终推理 Notebook；读取官方 competition input，训练后在 `/kaggle/working/submission.csv` 写文件。
+- `kernel-metadata.json`：`id = zikuanqi/novartis-breastcancer-final`；`title = Novartis Breastcancer Final`（Kaggle 用 title 生成 URL slug，所以两者必须对齐，否则 CLI 会警告并改用 title 的 slug）。
+- `run_submission.py`：Notebook 最后一个 code cell 的本地可读版本。
+
+## 上传与运行
+
+```powershell
+kaggle kernels push -p kaggle\novartis-breastcancer-final
+kaggle kernels status zikuanqi/novartis-breastcancer-final
+kaggle kernels logs zikuanqi/novartis-breastcancer-final
+```
+
+首次 push 会新建 kernel 并运行版本 1。等状态 `COMPLETE` 后，用 `kaggle kernels output ...` 或 logs 检查输出文件与耗时。
+
+## 提交
+
+```powershell
+kaggle competitions submit -c novartis-breastcancer `
+  -k zikuanqi/novartis-breastcancer-final -f submission.csv `
+  -m "Final offline rank ensemble: Cao domain features + compact horizon models" --wait
+kaggle competitions submissions -c novartis-breastcancer --format json
+```
+
+说明：
+
+- 本地下载的 `test.csv` 只有 6 个占位患者；上传的 Notebook 在 rerun 时会读取真实隐藏测试数据。
+- 每天限 3 次提交（截至 2026-12-20 本项目开始前，该账号历史提交数为 0）。
+- 若做单研究类型探针：把另一组的预测全部设为同一个常数（例如 0.5），则该组 C-index 恰为 0.5，总体 LB = 0.25 + C_other/2。该探针本身只用于诊断，不作为最终候选。探针会消耗提交次数，因此只在信息价值足够且最后一次仍保留给完整候选时使用。
+- `kaggle/submissions/` 保存提交返回的 JSON、LB 截图/文本与最终选择的 submission 文件。
+
+## 实际提交记录（已完成）
+
+| 提交 ref | kernel 版本 | Public LB | 说明 |
+|---:|---:|---:|---|
+| 60149145 | v1 | 0.71 | 完整候选（同一四成员混合用于两个研究半区） |
+| 60149465 | v2 | 0.62 | 诊断探针：登记组常数 0.5，不能作为最终候选 |
+| 60149727 | v3 | 0.71 | 完整候选；登记组同 v1，试验组用 Cao probit 风格集成 |
+
+**尚未提交（quota 用尽）**：kernel **version 4** 已推送并成功运行（69 秒，输出 6 行 `submission.csv`）。v4 的 registry 与 v1 相同，trial 改为 `0.65 × Cao 六家族 + 0.35 × kaliden_wide`。日志：`submissions/v4_kernel_logs.txt`。等额度重置后优先提交 `-v 4`；v1/v3 已提交的 0.71 候选仍保留。
+
+## 2026-12-21 实际提交更新（以上“尚未提交”段落已过时）
+
+| 提交 ref | kernel 版本 | Public LB | 说明 |
+|---:|---:|---:|---|
+| 60218360 | v4 | 0.71 | registry=v1；trial=65% Cao 六家族 + 35% kaliden_wide |
+| 60218517 | v5 | 0.63 | 诊断探针：trial=100% kaliden_wide，registry=0.5 常数 ⇒ C_trial(wide)≈0.76 |
+| 60218699 | v6 | 0.71 | registry=v1；trial=100% kaliden_wide（当前 `final_weights.json` 与 submission.ipynb） |
+
+2026-12-21 的 3 次额度已用完。官方 JSON：`submissions/submissions_2026-12-21.json`；logs：`v4_kernel_logs.txt`、`v5_probe_wide_kernel_logs.txt`、`v6_kernel_logs.txt`。四个完整候选（v1/v3/v4/v6）Public LB 都是 0.71；若可手动选 Final Submissions，建议 refs `60149145`（v1）与 `60218699`（v6）。
+
+`v3_kernel_logs.txt` 保存了 v3 的完整 Kaggle 运行日志；`submissions_final.json` 是官方
+`kaggle competitions submissions --format json` 输出。Kaggle 规则自动保留 public 分数最高的
+两个提交作为 Final Submissions；这里应为 v1 和 v3。请勿把 v2 探针选为最终候选。
+
+## 已完成的烟雾测试
+
+`kaggle/smoke-test/` 是只读取数据、不提交的测试 kernel（`zikuanqi/novartis-breast-cancer-environment-smoke-test`），已验证：
+
+- Kaggle 运行环境为 Python 3.13.18；numpy 2.1.3、pandas 2.3.3、scipy 1.16.3、scikit-learn 1.6.1、CatBoost 1.2.10、XGBoost 3.4.1。
+- 官方数据挂载在 `/kaggle/input/competitions/novartis-breastcancer`（注意本项目最终的 `find_data_root()` 同时检查该路径、旧路径以及 `/kaggle/input` 下的递归搜索结果）。
+- `/kaggle/working` 可写；CPU 无网任务可正常运行。
