@@ -1,0 +1,19 @@
+﻿Topic #770007: Request: Increase leaderboard score precision to four decimal places (0.0000)
+  Author: drAhmed
+  Posted: 2026-12-19 05:50:11.211000
+  Votes: 12  Comments: 4
+
+Hello organizers and fellow participants,
+Thank you for organizing this competition — the dataset and the task are very interesting, and the discussion so far has been helpful.
+I have a small suggestion about the leaderboard display. Currently scores are shown to two decimal places (e.g., 0.67). Because the evaluation metric is a concordance-style index that typically lives in a narrow range, two decimals compress many different models into the same displayed value. A number of submissions end up showing the same 0.xx, which makes it hard to tell whether a change in feature engineering, model choice, or post-processing actually improved performance, and it makes the leaderboard ranking harder to interpret.
+Would it be possible to increase the displayed precision to four decimal places (0.0000) — i.e., add two more digits? This is common on Kaggle leaderboards and would let participants distinguish small but real improvements.
+
+Comments:
+├─ PC Jimmmy (2026-12-19 06:06:09.953000) [+1]
+│  Don't forget that you can sort the submissions by score - which lets you see the order.  But lots of noise in this data and models so IMO 4 decimal places would be misleading.  Also very common for...
+├─ Ehan Mallick (2026-12-19 06:13:25.780000) [+-1]
+│  I disagree with this idea, 4 decimal places would be several misleading considering the noise in scores, takes away some of the fairness of the competition particularly on small gaps like gold/silv...
+  ├─ PC Jimmmy (2026-12-19 15:19:31.617000) [+0]
+  │  The score maintained by kaggle is almost always a fairly large number of digits - you don't see them but kaggle knows and uses them.  Changing the displayed number of digits does nothing for your p...
+├─ Chekhlov Dmitrii (2026-12-19 15:50:30.233000) [+0]
+│  +1, I fully support this suggestion. Four decimal places would make it much easier to track model improvements.

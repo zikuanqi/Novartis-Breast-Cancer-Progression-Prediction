@@ -1,0 +1,35 @@
+﻿Topic #769689: Hello Kagglers, meet the organizing team 
+  Author: Christoph
+  Posted: 2026-12-18 13:47:11.294000
+  Votes: 11  Comments: 1
+
+Welcome to the Novartis – Breast Cancer Progression Prediction competition! We're the team at Novartis behind this challenge. We're glad you're here, and we look forward to seeing your ideas.
+Who we are
+We're a small team that brings together data science, medicine, data engineering and project management. Together with our colleagues and the Kaggle team, we've worked on this competition for quite a while. It's great to finally launch it.
+Why this competition
+When breast cancer has spread, it can take months to see whether a treatment is working. Progression-free survival (PFS) is one of the main ways new therapies are evaluated. Today, PFS is usually estimated with classic statistical models built on known clinical factors. We want to find out whether modern methods can pick up earlier and more subtle signals.
+Your task is to predict whether and when the disease gets worse. You'll use each patient's history plus their first 99 days of treatment, including the first follow-up visit. The data comes from two breast cancer studies: a controlled clinical trial and a study that followed patients through routine care. It's anonymized, harmonized and rarely available to the public. It covers demographics, medical history, cancer characteristics, previous therapies, adverse events and patient-reported outcomes.
+Open questions we find exciting
+
+Generalization: Trial data and real-world data differ in quality, completeness and patient mix. Can one model work well on both?
+Early signal: How much does the first follow-up visit add to what we know at baseline? What is the best way to use the early data over time?
+Survival modeling: How do classic survival models, tree-based ensembles and deep learning compare, especially with censored outcomes?
+Messy clinical data: How do you handle missing values, sparse questionnaires and coded medical terms?
+
+Use any method you like, from Cox models to the latest machine learning.
+How to reach us
+
+Start a topic in this forum. We'll check it regularly.
+Email the host team at competition.host@novartis.com.
+
+Good to know
+
+Please read the competition rules carefully, especially the sections on prize eligibility and winners' obligations.
+
+Finally, enjoy the competition! We hope it starts good discussions about using machine learning in oncology and we can't wait to see your solutions.
+On behalf of the organizers,
+The Novartis Competition Team
+
+Comments:
+├─ mrx (2026-12-18 13:50:27.750000) [+6]
+│  Can you add another digit to  the score please.

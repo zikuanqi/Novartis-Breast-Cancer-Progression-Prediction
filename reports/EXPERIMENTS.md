@@ -1,0 +1,188 @@
+# 实验记录（实时更新）
+
+> 所有分数默认是 **1×5 折的 registry OOF C-index**（seed 2026），除非标注 repeats。最终多重复确认与权重结果见下一节。
+
+## A. 基线与公开强配方
+
+| 模型 / 特征 | 1×5 OOF C-index | 备注 |
+|---|---:|---|
+| Cao 155 特征：Pairwise poly2 kernel（公开配方，vendor torch） | 0.65530 | 公开强基线的一组分项 |
+| Cao 155：Poly2-kernel gap weighting | 0.65544 | 公开配方 |
+| Cao 155：Spline pairwise | 0.65523 | 公开配方 |
+| Cao 155：Pairwise ElasticNet | 0.65485 | 公开配方 |
+| Cao 155：Cox ridge（l2=1.5） | 0.65339 | 复算一致 |
+| Cao 155：MultiScaleCatAFT | 0.64713–0.64793 | 4-scale CatBoost |
+| **公开 Probit 集成（六家族）** | **0.65558** | `artifacts/baseline_cao/run.log`；1 repeat |
+
+`alejandrolopezrincon` 的报告与本次复算一致：在相同 5×5 折下，Cao probit 集成约 0.655（registry half），是单一公开配方里最强的。
+
+## B. 特征视图筛选
+
+| 特征视图 | 列数 | Cox ridge 最好 C-index（1×5） | 备注 |
+|---|---:|---:|---|
+| Cao COMPACT_V3（生物/临床稳定） | 155 | **0.65339** | 特征工程显著强于直接宽表 |
+| Cao 全部工程特征 | 405 | 0.63863 | 加入大量弱特征后过拟合 |
+| Wide CORE（去记录/稀疏） | 210 | 0.62057 | 与公开报告 ~0.62 一致 |
+| Wide NOSCHED | 337 | 0.61658 | 稀疏编码进一步伤害 |
+| Wide 全部 | 348 | 0.61234 | |
+| Cao155 + Wide 全部 | 492 | 0.64300 | 合并两套既有特征反而变差 |
+| Cao155 + 部分 prior 额外特征 | 159–187 | 0.6521–0.6532 | 无一致提升，后续权重为 0 或不入模 |
+
+结论：竞赛信号高度依赖领域特征工程（prior systemic therapy 时间线、肝/脑转移交互、体重/ECOG/QoL 轨迹等）；盲目增加原始列无益。
+
+## C. 模型调参与新成员（1×5）
+
+- Cao PairwiseKernel poly2 的 L2 网格：L2 从 0.004 到 0.06，最优集中在 0.012–0.035，约 0.655；c_poly 0.12–0.30 最好，过大到 1.2 明显下降（0.6526）。alpha 0–0.8 对结果影响在 0.001 以内。最终候选：`l2=0.02, c_poly=0.12, alpha=0` 以及公开 gap 配方 `l2=0.015, c_poly=0.30, alpha=.35`。
+- Cao `PairwiseSquaredLinear(l2=20)`：0.65511（不同的凸替代损失，可与 logistic 互补）。
+- PJW 紧凑临床特征（40 列 K2）：Cox ridge(l2=.5) 0.64719、成对平方损失(l2=4) 0.64900、成对 logistic 0.64499。
+- PJW IPCW 多时间点 CatBoost（7 个 horizons，3 seeds 的 rank bag）：
+  - `hz_clin`（40 列）：0.65031（1×5）
+  - `hz_meas`（54 列）：0.64522
+  - `pair_clin`：0.64499
+  - 三者等权 blend：0.65623。
+- 单 repeat 探索性 blend：Cao gap + Cao CatBoostAFT + PJW hz_clin + PJW squared 的粗网格最好约 **0.660**。尚需多 repeat 确认。
+
+## D. 3×5 折确认（seed 2026–2028，同一批分层折）
+
+| 模型（各自特征空间） | repeat 平均 C | repeat 标准差 | fold 平均 C |
+|---|---:|---:|---:|
+| Cao155 PairwiseKernel poly2 + gap weighting (`gap`) | **0.65417** | 0.00485 | 0.65466 |
+| Cao155 PairwiseKernel poly2（c_poly=0.12） | 0.65375 | 0.00431 | 0.65432 |
+| Cao155 PairwiseSquaredLinear（l2=20） | 0.65363 | 0.00450 | 0.65414 |
+| Cao155 Cox ridge（l2=1.5, rank-Gauss） | 0.65106 | 0.00538 | 0.65173 |
+| PJW40 IPCW 多时间点 CatBoost（hz_clin） | 0.65024 | 0.00043 | 0.65038 |
+| PJW54 IPCW 多时间点 CatBoost（hz_meas） | 0.64824 | 0.00376 | 0.64885 |
+| Cao155 MultiScale CatBoost AFT（4 seeds） | 0.64728 | 0.00365 | 0.64759 |
+| Cao155 单尺度 CatBoost AFT | 0.64629 | 0.00562 | 0.64615 |
+| PJW40 成对平方损失 | 0.64461 | 0.00400 | 0.64549 |
+| PJW40 CatBoost AFT | 0.64450 | 0.00122 | 0.64529 |
+| PJW40 Cox ridge | 0.64103 | 0.00544 | 0.64163 |
+
+对应 OOF 缓存为 `artifacts/oof/cv3_*.npz`，完整表为 `reports/cv3_model_table.csv`。不同特征空间间 OOF Spearman 相关约 0.83–0.90（Cao kernel 与 PJW hz_clin 为 0.83），说明融合有互补空间；同空间内不同线性方法相关接近 1，合并边际收益很小。
+
+## E. 最终 registry 混合（v1/v3 共用）与稳健性
+
+最终选择（权重来自固定的小网格，不是无约束搜索）：
+
+`0.50 * cao_kernel_gap + 0.35 * pjw_hz_clin + 0.10 * pjw_hz_meas + 0.05 * cao_cataft_ms`
+
+- 逐 repeat：`0.659593, 0.654674, 0.661816`；均值 **0.658694**，标准差 0.003654。
+- 平均 OOF C-index：0.659671；对患者做 500 次 bootstrap 的 95% 区间 [0.63685, 0.68297]（区间只反映有限患者数的排序抽样不确定性）。
+- 相对最强单模型 `cao_kernel_gap`（0.654169）的平均增益 +0.004525，3 个 repeat 全部提升（+0.00420, +0.00585, +0.00353）。
+- 单 repeat 曾试过更大的候选池/更细权重，最高约 0.660；但 3 次重复下权重越复杂、加入的次强模型越多，均值反而下降到 0.656–0.658。因此保留这组简单的四成员权重。
+
+## F. 实际 Kaggle 提交与分组探针（2026-12-20 UTC）
+
+| 提交 | 内容 | Public LB |
+|---|---|---:|
+| `60149145`（v1，完整候选） | 两研究类型都用上述 CV 选出的四成员混合 | **0.71** |
+| `60149465`（v2，诊断） | 试验组用 v1、登记组预测统一置 0.5（登记 C 恰为 0.5） | 0.62 |
+| `60149727`（v3，完整候选） | 登记组沿用 v1；试验组改用 Cao probit 风格六家族集成 | **0.71** |
+
+**探针读数**：v2 满足 `0.62 ≈ 0.25 + 0.5 * C_trial`，所以 v1 的试验半组 C 约 **0.74**（考虑两位小数四舍五入，约 0.73–0.75）；结合 v1 总分为约 0.71，登记半组约 **0.68**（约 0.66–0.70）。这说明两个研究半区不是均匀强：trial half 仍是主要短板。我们据此构造了 v3：trial 用公开 LB 已有强证据的 Cao probit 风格集成（六成员：poly kernel .26, gap kernel .16, spline pairwise .10, pairwise elastic net .08, Cox ridge .10, CatBoost AFT .30），registry 保持 CV 最优混合；并分别按 `STUDYTYPE` 做 rank 混合。
+
+v3 的显示分数仍为 **0.71**。在两位小数显示下这不能证明 v3 与 v1 谁优：两者仅在 LB 舍入带内可能不同。`v3` 的 registry 配方与 v1 完全一致，trial 配方有更充分的外部公开证据且理论预期不劣，因此我保留 **v1 与 v3 两份 0.71 的完整候选**作为最终提交；`v2` 为明确标记的诊断探针，public 0.62，不应进入最终评分。Kaggle 的规则允许选择至多 2 个 Final Submissions，未手动选择时由 Kaggle 自动选择；当前查询 `group=Selected` 为空，自动选择按 public 分数最高两个，恰好是 v1 与 v3。
+
+积分榜快照（2026-12-20 05:41 UTC，`reports/public_leaderboard_2026-12-20T0541Z.csv`）：1,974 支队伍；最高显示 0.72 共 2 支，0.71 共 582 支。本账号 `Zikuan Qi` 显示 Rank 141 / 1974，score 0.71（大量同分，Rank 主要由 tie-break 决定）。当天 3 次提交额度已用完。
+
+## G. 结论与后续
+
+- 在只有 registry 标签的约束下，本方案以 3×5 折严格验证得到 registry C≈0.659（重复均值），公开 LB 0.71；与公开前沿的显示最高分 0.72 只差 0.01，且该指标在几百人的 public 子集上噪声较大。
+- 试验组无标签，最佳且诚实的做法是用公开 LB 作探针并保持可辩护的公开强集成；本地无法证明 trial C 的最终提升。
+- 若后续还有提交额度，下一轮优先做 trial-only 候选的对照探针（例如对 Cao 六家族集成 / Kaliden 宽临床集成做同折比较），并用多个新随机种子的 fresh CV 验证 registry 权重。当前不应继续在同一批 3 个 repeat 上细调权重，否则是在拟合验证噪声。
+
+---
+
+## H. 第二轮继续优化（2026-12-20 下午）
+
+### H.1 对最终 registry 混合做 fresh-seed 验证（2029–2031）
+
+额外预注册三个新的 repeat seeds（`make_folds(..., seed=2029)`），用完全相同的最终四成员权重（未重新调权重）重新跑 3×5 折：
+
+| 模型 | seeds 2026–2028 重复均值 | seeds 2029–2031 重复均值 | 6 次合计 |
+|---|---:|---:|---:|
+| Cao155 gap kernel（最强单成员） | 0.65417 | 0.65170 | 0.65293 |
+| Cao155 MultiScale CatBoost AFT | 0.64728 | 0.64377 | 0.64553 |
+| PJW40 hz_clin | 0.65024 | 0.64794 | 0.64909 |
+| PJW54 hz_meas | 0.64824 | 0.64668 | 0.64746 |
+| **最终四成员混合** | **0.65869** | **0.65632** | **0.65751** |
+
+- Fresh 3 repeats 分数：`0.655415, 0.654204, 0.659343`，均值 **0.656321**；相对最强单成员 `0.651700` 的平均增益 **+0.004621**，3/3 提升。
+- 6 个 repeats 合计均值 **0.657508**，标准差 0.003150；相对单 kernel 的 6 次均值 0.652935 提升 **+0.004573**，6/6 提升。这验证了首轮权重并非只对第一批三个 split seeds 过拟合。
+- 详细逐 repeat：`artifacts/fresh_seed_validation.json`；OOF：`artifacts/oof/cv3b_*.npz`；脚本：`scripts/run_cv3b.py`。
+
+### H.2 继续探索但未进入最终模型的方向
+
+| 方向 | 1×5 折结果（seed 2026） | 结论 |
+|---|---:|---|
+| Fold-internal 单变量筛选后 Cox（topK=25/40/60/80/110，l2 扫） | 最好约 0.6460（top110 Cox），低于全 155 的 Cox 0.6534 | 不采用；单变量筛选丢掉互作/联合信号 |
+| Cao155 + PJW40 合并特征：Cox 1.5/5/15 | 0.65361 / 0.65348 / 0.64774 | 与单 Cao Cox 相近，无增益 |
+| 同上合并特征：CatBoost AFT / XGB AFT | 0.64900 / 0.63650 | 未优于 Cao155，且无新信息 |
+| CatBoost horizon：H5=(180,300,450,650,900) | 0.65012（单 seed） | 与 H7 高度相关（OOF Spearman 0.989），提升 <0.001 |
+| Horizon：H9=(150..1450) | 0.64788 | 更差 |
+| Horizon：depth 2/3/5、rsm03 等 | 0.6495 / 0.6495 / 0.6486 / **0.65058**（单 seed） | 与 H7 相关 0.985–0.992；平均最多 +0.0006，不增加复杂度 |
+| Horizon 分类器换 XGBoost / LightGBM / ExtraTrees | 0.63769 / 0.63699 / 0.63142 | 远低于 CatBoost horizon 的 0.65024（bag3） |
+| 公开 Kaliden wide 临床 panel（通过 goodpjw 的 port 复算） | 0.61989（1×5） | registry 低；混合进 v1 registry 以 3% 已经开始下降；只适合作为 trial 的多样化候选（H.3） |
+| scikit-survival RandomSurvivalForest | 0.63336（只跑完首个配置） | 低，停止剩余筛选 |
+| 自写成对 logistic 自定义 LightGBM 目标（树深2，200轮） | 0.63280（1×5；首个配置后停止） | 低于核/线性成对模型，不再投入 |
+| Cao155 迭代多重插补（MICE, BayesianRidge）+ Cox ridge（l2=0.5，完整 1×5） | **0.64502**（同折基线 Cao Cox 0.65339；fold0 上 MICE 0.6118 vs Cox fold0 0.6049） | 完整 CV 显著低于中位数 Cox，不采用；此前误把 fold0 与整体均值比较 |
+| 随机子空间 bagged Cox（12 bags, 60% 特征, l2=1） | 0.65370（1×5） | 略高于单 Cox 0.65339，但加入最终 blend 后无改善（相关 0.954） |
+| 额外的 PJW 成对平方/PJW cataft/Cox ridge 混入 v1 | 3-repeat 粗网格 0.656–0.658 < 0.65869 | 不加入 |
+
+结论：在只有 registry 标签的约束下，**单一 CV 维度已基本饱和**，新增模型带来的都是 <0.001 量级；继续在 CV 上微调只会拟合噪声。下一步应集中于 trial 半区的无标签泛化。
+
+### H.3 新候选 v4（已生成并成功运行，等待提交额度）
+
+首轮 v1 的 trial 探针为约 0.74；v3 把 trial 改成 Cao 六家族后总公榜仍四舍五入 0.71。为继续加强 trial 泛化，v4：
+
+- **Registry (`STUDYTYPE=2`)**：完全保持 v1 的 0.50/0.35/0.10/0.05 四成员权重（fresh-seed 也验证过）。
+- **Trial (`STUDYTYPE=1`)**：`0.65 × [Cao 六家族按 0.26/0.16/0.10/0.08/0.10/0.30] + 0.35 × kaliden_wide`。
+  - `kaliden_wide` 是公开 Kaliden wide clinical panel 的移植版（goodpjw 的 port，经 `wide_public.prepare`/`fit_clinical_rankers`/`score_clinical_panel`），公开讨论中的单组探针显示其 trial 半区约 0.76，与 Cao probit 配方是不同特征空间和不同模型族，适合作为 trial hedge。
+  - 公开 goodpjw2008 的 mix 里 trial 也是约 0.35 probit + 0.225 wide 的相对比例；本候选取 0.65/0.35 接近该经验权重。
+- 本地全量拟合验证：192.7 秒，6 行占位测试输出通过格式校验（`artifacts/final_local_fit_v4.log`；权重 `artifacts/final_weights_v4.json`）。
+- Kaggle kernel **version 4** 已上传并成功完成（69 秒，输出 `submission.csv` 6 行）；运行日志：`kaggle/submissions/v4_kernel_logs.txt`。
+- **尚未提交**：当天 3 次提交额度已经用完（`Remaining today: 0`）；v4 不消耗额外 quota 的运行已验证。待 UTC 新的一天额度重置后，第一优先是用实际提交比较 v4 与 v1/v3，或对 v4 做 trial-only 探针。
+
+当前 `artifacts/final_weights.json` 与 `kaggle/novartis-breastcancer-final/submission.ipynb` 已更新为 **v4 候选**；历史 v1/v3 权重分别保存在 `final_weights_v1.json` / `final_weights_v3.json`。实际已提交的仍是 v1/v2/v3，因此公开分数和最终候选以第 F 节为准。
+
+---
+
+## I. 2026-12-21 新额度：v4 提交、wide trial 探针与 v6
+
+UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。此前数小时的离线继续工作（MICE、pseudo-observation 等）在新额度消耗中继续补充验证。
+
+### I.1 新增实际提交
+
+| 提交 ref | kernel ver | 内容 | Public LB |
+|---:|---:|---|---:|
+| **60218360** | v4 | registry = v1 四成员；trial = 0.65 Cao 六家族 + 0.35 kaliden_wide | **0.71** |
+| **60218517** | v5（诊断探针） | trial = 100% kaliden_wide；registry 常数 0.5 | **0.63** |
+| **60218699** | v6 | registry = v1 四成员；trial = 100% kaliden_wide | **0.71** |
+
+- v5 探针：`0.63 = 0.25 + 0.5*C_trial(wide)` ⇒ `C_trial(kaliden_wide)≈0.76`（显示舍入下约 0.75–0.77）。这比 v1 的 trial 探针约 0.74 高约 0.02，但与“trial 0.795”的推测不符（该推测把本地 registry CV 直接当作公开 registry C，并不成立）。
+- v6 用实测 trial≈0.76 的 wide-only 替代 v1 trial 的混合，总公榜仍 0.71。与 v1/v4 一样，可能位于 0.705–0.715 的舍入带；显示精度不足以区分 <0.01 的真实改进。
+- 因此三份完整方案 v1（同配方两半区）、v3（trial=Cao probit 六家族）、v4（trial 65% Cao +35% wide）、v6（trial=纯 wide）公榜均 0.71；没有证据表明其中某个显著更好。实际可验证的 trial 单模型最强为 wide≈0.76（v5 probe），其次 v1 混合约 0.74（v2 probe）。
+- 六次累计提交（3 个完整候选 + 2 探针 + v4/v6 等，见 `kaggle/submissions/submissions_2026-12-21.json`）；2026-12-21 当天 3 次额度再次全部用完。
+
+### I.2 公开新信息
+
+- `s00u7a/novartis-domain-gap-dissection` 建议按 STUDYTPE 路由；他们自己测得 local registry CV 0.6247 的 Panel 复现公开 0.70，并推测 trial 可能很高。其将 local registry CV 等同于公开 registry 子集 C 的推理并不严谨；我们的 v5 直接探针给出 wide trial≈0.76。其“本地排序与 LB 排序反转”的观察与我们 v4/v6 结果一致：本地小幅 registry 提升未必能转化为公榜显示提升。
+- `hyzentech` v7 也报告 panel 在 trial 上有优势、stress test 无法复现隐藏 registry 表现。更多证据支持：**按 study 单独路由** 是正确方向，但公开显示分在 0.71 处高度饱和。
+- `superduperspacezebra` 的新 9-paradigm 笔记提出 jackknife RMST/horizon pseudo-observation ridge 等新目标；已开始独立复算（见下）。
+
+### I.3 纠正一个早前记录错误（MICE 的 fold0 对比）
+
+此前的 H.2 表写“MICE fold0 C≈0.608–0.612，低于中位数填补 Cox 同 fold 约0.65”，这里是**错误的跨 fold 比较**。实际 seed2026 的第 0 折特别难：Cao kernel fold0 C=0.6018，Cao Cox fold0 C=0.6049，而 MICE Cox 同一 fold 为 0.6118（l2=0.5）。因此 MICE 可能是真实的小幅提升，不能据错误对比淘汰。**完整 1×5 折已重跑**：MICE Cox（l2=.5）repeat C=0.64502，低于同折中位数 Cox 的 0.65339；在多数折/整体上仍不如简单中位数填补，故最终不采用。
+
+同一轮重新评估了 9-paradigm 笔记提出的 jackknife pseudo-observation Ridge（Cao155、rank-Gauss）：
+
+| 目标 | 1×5 OOF C |
+|---|---:|
+| 平均 jackknife horizon failure probability（alpha=200） | 0.64225 |
+| 同上 alpha=1000 | 0.65150 |
+| jackknife RMST at 1600d（alpha=1000） | 0.64918 |
+| conditional-KM risk ridge（alpha=1000） | 0.65308 |
+| 中位数 Cox ridge 基线 | 0.65339 |
+| CatBoost MultiRMSE（5 个 jackknife horizon 伪观测目标，depth2/550轮） | 0.64522 |
+
+这些 pseudo-observation 方法单独接近但仍低于 Cao Cox；与最终 registry 混合的相关约 0.90–0.956，按 3%–20% 混入均没有改善（最高也只与基线持平）。不纳入最终模型。

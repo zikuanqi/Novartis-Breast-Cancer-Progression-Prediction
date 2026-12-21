@@ -1,0 +1,30 @@
+﻿Topic #770214: Novartis Starter Toolkit - Feature Selection & Validation
+  Author: Roman M
+  Posted: 2026-12-19 15:21:46.535000
+  Votes: 3  Comments: 5
+
+Tried dropping VS features from my models and got some interesting results.
+5 folds, 5 seeds, same splits everywhere.
+Cox improved from 0.63162 to 0.63529 without VS, CatBoost from 0.62525 to 0.62765.
+What's interesting is that if I only mask VS during validation, CatBoost actually drops to 0.62165 while Cox still improves.
+Prior treatment history seems much more important for both models so far.
+I added the experiment to my dataset so it's reproducible.
+Curious what others are seeing. Are VS features actually helping your CV? And what about ECG?
+
+Comments:
+├─ Naji (2026-12-19 20:56:05.143000) [+0]
+│  Great experiment—the contrast between Mask vs. Refit is a really useful diagnostic!
+│  In my 5×5 repeated stratified CV (event × time_quartile), I saw a pattern that aligns with your result and explai...
+  ├─ Roman M (2026-12-19 21:21:42.903000) [+1]
+  │  Thanks Naji, really appreciate the detailed breakdown!
+  │  Interestingly, I also found that prior treatment history was one of the most important feature groups in my experiments.
+  │  I haven't tried fusin...
+    ├─ Naji (2026-12-19 21:51:10.063000) [+0]
+    │  Great question! In my validation harness I track two complementary registry slices alongside overall 5×5 CV:
+    │  
+    │  pseudo_trial (~899 of 1,146 patients, ~498 events) — mirrors typical Phase III CDK4/6 t...
+├─ Georgy Mamarin (2026-12-19 20:25:51.003000) [+0]
+│  On our registry folds, refitting without VS and ECG features lowered C-index by 0.0009. We also held out all 128 charts with no filled measurements after day 63. Removing both sources cost 0.016 C-...
+  ├─ Roman M (2026-12-19 20:53:16.357000) [+0]
+  │  Thanks Georgy! Just tried your day 63 cutoff and got the same 128 patients.
+  │  Dropping VS still helped CatBoost. With both VS and ECG I got 0.6161, ECG only 0.6228, VS only 0.5998 and without either ...

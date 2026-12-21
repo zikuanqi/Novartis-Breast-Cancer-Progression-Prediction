@@ -1,0 +1,15 @@
+﻿Topic #770205: Masked columns: is grouping categories by presumed clinical meaning allowed under C(13)(c)?
+  Author: Emerson Rodrigo
+  Posted: 2026-12-19 14:58:06.448000
+  Votes: 1  Comments: 0
+
+Hi Novartis team, thank you for organizing this competition.
+I want to be sure I follow Section C(13)(c). Some columns are described as "masked", such as PTMEDNAM and METALOC[1-6]. Are the following allowed in feature engineering?
+
+Grouping masked categories based only on patterns in the competition data (for example, treating some PTMEDNAM classes as one group).
+Choosing those groups using general clinical knowledge, meaning a guess about what a category may represent.
+
+Neither involves identifying patients or linking the data to any external patient-level dataset or specific study.
+If either is not allowed, I will remove those features. A yes/no for each would be very helpful. Thank you!
+
+No comments

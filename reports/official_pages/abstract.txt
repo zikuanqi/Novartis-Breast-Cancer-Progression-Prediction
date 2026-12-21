@@ -1,0 +1,5 @@
+﻿name      content                                                                                                                                                                                                                                                                                                                                                                
+--------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+abstract  Your challenge is to predict whether and when breast cancer that has spread will get worse, and find what drives it, using data from just the first 99 days of treatment.
+
+Finding the right therapeutic approach is often trial and error. If care teams could tell early that one approach is failing, this could potentially support earlier treatment decisions.   

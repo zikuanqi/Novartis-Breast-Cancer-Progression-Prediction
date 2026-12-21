@@ -1,0 +1,16 @@
+﻿Topic #769726: 56.9% of comparable pairs in `train.csv` include a censored patient
+  Author: shinya
+  Posted: 2026-12-18 16:03:18.581000
+  Votes: 1  Comments: 1
+
+Hi all,
+I counted the actual comparable pairs in train.csv for Harrell's C-index and put the breakdown in a short notebook:
+https://www.kaggle.com/code/shinyanagai123/what-is-harrell-s-c-index-a-visual-guide
+Across the 1,146 train patients (47.1% censored), there are 424,721 comparable pairs, and 241,558 of them (56.9%) are progressed-vs-censored. Without censored rows you only get 183,163 pairs, so keeping them gives about 2.32x as many pairs. I expected censoring to matter, just not to show up in more than half of the pairs.
+
+Also noticed 171 pairs where progression and censoring fall on the same day. The official metric counts them (treating progression as earlier), while a strict t_i &lt; t_j check drops them. On my baseline the CV diff is tiny (~0.00002), so nothing big, just good to know if you're matching the metric locally.
+How are you handling the censored rows in training? Cox loss, pairwise ranking, or something else?
+
+Comments:
+├─ Georgy Mamarin (2026-12-19 06:09:00.650000) [+0]
+│  I use Cox and keep censored patients in the risk sets until censoring. When I capped registry follow-up at day 900, the share of comparable pairs involving a censored patient rose from 56.9% to 72....

@@ -1,0 +1,37 @@
+# Python / local environment
+.venv/
+**/__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Competition data is downloaded by each user from Kaggle (not redistributed).
+data/raw/
+*.zip
+*.kaggle-partial
+
+# Read-only public reference mirrors; attribution is kept in references/ATTRIBUTION.md.
+references/public_notebooks/
+references/goodpjw_extracted/
+references/kernel_template/
+
+# Generated experiment bulk and downloaded remote outputs.
+artifacts/*
+!artifacts/final_weights.json
+!artifacts/final_weights_v1.json
+!artifacts/final_weights_v3.json
+!artifacts/final_weights_v4.json
+!artifacts/final_weights_v6.json
+!artifacts/final_cv_summary.json
+!artifacts/fresh_seed_validation.json
+!artifacts/experiment_results.json
+!artifacts/feature_lists.json
+!artifacts/univariate_cao.json
+kaggle/**/output_v*/
+kaggle/**/output_v*/**
+kaggle/**/__pycache__/
+*.log
+# Keep small, intentional submission logs under version control.
+!kaggle/submissions/*.log
+!kaggle/submissions/*.txt
+kaggle/smoke-test/

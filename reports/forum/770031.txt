@@ -1,0 +1,21 @@
+﻿Topic #770031: Clarification on AI-Assisted Development, Data Privacy and Prize Eligibility
+  Author: Tasif Ahamed n
+  Posted: 2026-12-19 07:42:39.031000
+  Votes: 1  Comments: 0
+
+Dear Novartis Competition Team and Kaggle Staff,
+Thank you for organizing this meaningful competition.
+I am an independent participant interested in learning and contributing to machine learning research. Before beginning my experiments, I would appreciate clarification on the following questions:
+
+Is the use of AI coding assistants such as ChatGPT, ChatGPT Plus and OpenAI Codex permitted for research planning, code generation, debugging and model development?
+Would using these tools affect prize eligibility if the final submission is independently reproducible and complies with all competition rules?
+Can participants discuss public competition documentation, dataset schemas, synthetic examples and general modeling approaches with external AI assistants, while keeping restricted patient-level data within Kaggle?
+Are there any additional restrictions on sharing privately developed competition code with AI coding assistants?
+Is the publicly available TabPFN v2 model permitted, provided its licensing and attribution requirements are satisfied?
+Are independent participants without formal medical or data science qualifications eligible for prizes, provided they meet all other eligibility requirements?
+
+My intention is to follow the competition rules, protect patient privacy, properly attribute third-party work and develop a transparent, reproducible solution.
+Thank you for your guidance and for making this research opportunity available to the community.
+Kind regards
+
+No comments

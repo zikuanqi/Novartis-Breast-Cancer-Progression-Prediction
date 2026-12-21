@@ -1,0 +1,6 @@
+{
+  "cao_kernel_gap": 0.5,
+  "pjw_hz_clin": 0.35,
+  "pjw_hz_meas": 0.1,
+  "cao_cataft_ms": 0.05
+}
