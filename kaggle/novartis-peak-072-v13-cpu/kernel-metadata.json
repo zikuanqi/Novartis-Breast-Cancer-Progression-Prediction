@@ -1,0 +1,19 @@
+{
+  "id": "zikuanqi/novartis-peak-072-v13-cpu",
+  "title": "Novartis Peak 072 V13 CPU",
+  "code_file": "novartis-bc-v13-peak-072.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "novartis-breastcancer"
+  ],
+  "dataset_sources": [
+    "leoprovorov/survivalpfn-v01-offline"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

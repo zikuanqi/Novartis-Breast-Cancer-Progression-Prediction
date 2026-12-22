@@ -217,3 +217,22 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 该组合此前未测（v4 为 35% wide + 65% Cao；v6/v7 为纯 wide；v3 为纯 Cao），两种单独 trial C 均约 0.76；等权混合按预期至少不劣，用作降低单一配方风险的最终候选。结果显示仍无法突破 0.71 的两位小数带，和所有其他完整候选不可分。
 - 版本说明：构建 v10 权重时第一次误用了 v6 的 trial 字典，产生了一个内容等同 v6 的中间 kernel **version 10**（未提交）；修正权重后重新 push 为 **version 11** 并提交，ref 60244490。两者不应混淆。
 - 2026-12-22 三次额度全部用完（v7、v8 probe、v10），Lifetime = **9**。当前本地 `final_weights.json` 与 Notebook 为 v10 配置（kernel version 11），`artifacts/final_weights_v10.json` 已保存。
+
+---
+
+## K. 2026-12-22 晚：公开 0.72 配方的独立复跑（V13 Peak 072）
+
+### K.1 公开来源与分析
+
+- `areebbb/novartis-what-survives-distribution-shift-0-72`（V18，Public LB **0.72**）明确说明其最终预测复现自 `caoyupeng (SpeedSci)/novartis-bc-v13-peak-072`（Apache-2.0）。后者把按研究类型路由的 7 类模型按 **registry 权重 0.39/0.20/0.19/0.10/0.05/0.03/0.04**、**trial 权重 0.42/0.21/0.21/0.08/0.04/0.02/0.02** 混合：Wide Clinical Panel、Clinical Cox Trio（5 seeds）、Day-100 模型（含 SurvivalPFN v0.1，trial 权重大）、10×5 V1 probit ensemble、8-interval discrete-time hazard CatBoost、DK 模型、Wide_Clin_Super/Compact_IPCW_P。
+- 新思路与 v1/v10 的关键差异：加入了 SurvivalPFN（trial 35% within Day-100）、Roman M Clinical Cox Trio、离散时间 hazard CatBoost、DK Cox/ET 等；V1 使用 10×5 repeats + full refit，而非我们原 v1 的 3×5。
+- 需要 Kaggle 附件：公开 dataset `leoprovorov/survivalpfn-v01-offline`（含 SurvivalPFN checkpoint + inference 代码，Apache-2.0）；竞赛允许离线附件、CPU 或 GPU Notebook 均 ≤9h。
+- 仓库新增带署名的独立复跑脚本：`kaggle/novartis-peak-072-v13/`（GPU，queued）和 `kaggle/novartis-peak-072-v13-cpu/`（CPU backup）。原脚本未改模型/权重/随机种子，只新增 kernel metadata 与来源 README。
+
+### K.2 CPU 复跑结果
+
+- `zikuanqi/novartis-peak-072-v13-cpu` version 1 于 2026-12-22 19:27 CST **COMPLETE**，耗时 732.6 秒（约 12.2 分钟）。
+- 日志确认 `KAGGLE=True`、`DEVICE=cpu`、`SurvPFN=True`。
+- 新模型在 V1 10×5 OOF 中：Poly2Kernel 0.65373、GapPoly2 0.65359、SplinePair 0.65244、PairENet 0.65223、CoxRidge 0.65068、CatAFT 0.64645、V1 ensemble 0.65390；C3 discrete hazard 5×5 OOF = 0.65233；Wide/Trio/Day100/DK 阶段均无 Traceback。
+- 输出 `submission.csv` 6 行，203 字节，列名 USUBJID,prediction，数值有限并在 [0,1]；通过 `scripts/check_submission.py` 格式检查。完整日志保存 `artifacts/v13_cpu_logs.txt`、`artifacts/v13_cpu_output/` 及 `kaggle/submissions/v13_cpu_kernel_logs.txt`。
+- GPU 版当时仍 queued；CPU 已足以作为待提交候选。今天额度为 0（Lifetime=9）；计划北京时间 2026-12-23 08:00 重置后提交 CPU version 1，并用真实 LB 验证是否达到 0.72。
