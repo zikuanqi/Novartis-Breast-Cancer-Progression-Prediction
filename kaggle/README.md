@@ -67,6 +67,8 @@ kaggle competitions submissions -c novartis-breastcancer --format json
 
 随后把本地 `final_weights.json`/Notebook 恢复为推荐的 **v6** 并 push 为 **kernel version 9**（成功运行，不消耗提交额度；不再提交因为 v6 之前已提交 ref 60218699）。今天还剩 1 次额度未用。最新官方 JSON：`submissions/submissions_2026-12-22.json`；logs：`v7_kernel_logs.txt`、`v8_probe_wide_hz_kernel_logs.txt`、`v9_kernel_logs.txt`。
 
+**2026-12-22 最后一笔额度**：**v10**（ref **60244490**，kernel **version 11**）使用 registry=v6 四成员混合，trial=50% kaliden_wide + 50% Cao 六家族；Public LB **0.71**。日志 `v11_kernel_logs.txt`。version 10 是权重组装错误的中间版本（等同 v6，未提交）；version 11 才是正确 v10 配置。当日 3 次额度用完（Lifetime=9）。本地 `final_weights.json` 与 Notebook 现为 v10 配置；若手动选择 Final Submissions，推荐 **v6（60218699）与 v10（60244490）**。
+
 `v3_kernel_logs.txt` 保存了 v3 的完整 Kaggle 运行日志；`submissions_final.json` 是官方
 `kaggle competitions submissions --format json` 输出。Kaggle 规则自动保留 public 分数最高的
 两个提交作为 Final Submissions；这里应为 v1 和 v3。请勿把 v2 探针选为最终候选。

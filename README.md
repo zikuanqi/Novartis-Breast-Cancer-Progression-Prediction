@@ -6,9 +6,9 @@
 >
 > **仅供竞赛研究。** 本项目不是临床或医疗工具，预测结果不得用于患者诊疗。
 
-**Snapshot / 当前快照: 2026-12-22 (Asia/Shanghai).** Eight Kaggle submissions; complete candidates v1/v3/v4/v6/v7 all show **Public LB 0.71**; diagnostic probes v2/v5/v8 scored 0.62/0.63/0.62. The recommended stable candidate is **v6** (four-member CV registry ensemble + trial-only `kaliden_wide`); v7 is a simpler 0.60 gap + 0.40 horizon registry alternative, also 0.71. Registry evidence: **6-repeat OOF C-index = 0.65751 ± 0.00315** (v7 grid variant 0.65766).
+**Snapshot / 当前快照: 2026-12-22 (Asia/Shanghai).** Nine Kaggle submissions; complete candidates v1/v3/v4/v6/v7/v10 all show **Public LB 0.71**; diagnostic probes v2/v5/v8 scored 0.62/0.63/0.62. The latest candidate is **v10**: the four-member CV registry ensemble plus a balanced trial ensemble of 50% `kaliden_wide` and 50% Cao six-family (both measured at trial C≈0.76). v6 (pure wide trial) is the simpler alternative, also 0.71. Registry evidence: **6-repeat OOF C-index = 0.65751 ± 0.00315** (simpler v7 grid variant 0.65766).
 
-**当前状态（2026-12-22，北京时间）：** 已实际提交 8 次；完整候选 v1/v3/v4/v6/v7 的 **Public LB 均为 0.71**，v2/v5/v8 是诊断探针（0.62/0.63/0.62）。推荐稳定候选 **v6**：registry 四成员 CV 最优混合 + trial 的 `kaliden_wide` 专属模型（trial 探针 C≈0.76）。v7 的 trial 相同，registry 为更简洁的 0.60 gap + 0.40 horizon 混合，同样 0.71。v8 探针（trial=70% wide+30% horizon）0.62⇒trial C≈0.74，说明 horizon 加入 trial 反而降低 trial 表现，故不采用。
+**当前状态（2026-12-22，北京时间）：** 已实际提交 9 次；完整候选 v1/v3/v4/v6/v7/v10 的 **Public LB 均为 0.71**，v2/v5/v8 是诊断探针（0.62/0.63/0.62）。最新候选 **v10**：registry 四成员 CV 最优混合 + trial 的 50% `kaliden_wide` + 50% Cao 六家族（两者实测 trial C 均约 0.76，等权平均降低单模型风险）。v6 为 trial 纯 wide 的简单替代。v7 的 trial 相同，registry 为更简洁的 0.60 gap + 0.40 horizon 混合，同样 0.71。v8 探针（trial=70% wide+30% horizon）0.62⇒trial C≈0.74，说明 horizon 加入 trial 反而降低 trial 表现，故不采用。若可手动选择 Final Submissions，推荐 **v6 与 v10**。
 
 ---
 
@@ -316,6 +316,7 @@ The registry blend won all 6 repeats against the best single model (average +0.0
 | 60218699 | v6 | registry=v1; trial=100% kaliden_wide | **0.71** |
 | 60242482 | v7 | registry=0.60 cao_kernel_gap + 0.40 pjw_hz_clin; trial=100% kaliden_wide | **0.71** |
 | 60243643 | v8 probe | trial=70% wide + 20% hz_clin + 10% hz_meas, registry constant 0.5 | **0.62** |
+| 60244490 | v10 | registry=v6 four-member blend; trial=50% kaliden_wide + 50% Cao six-family | **0.71** |
 
 Evidence files: [reports/FINAL_REPORT.md](reports/FINAL_REPORT.md), [reports/EXPERIMENTS.md](reports/EXPERIMENTS.md), [reports/official_pages/](reports/official_pages/), [kaggle/submissions/](kaggle/submissions/), [kaggle/submissions/submissions_2026-12-21.json](kaggle/submissions/submissions_2026-12-21.json), [kaggle/submissions/submissions_2026-12-22.json](kaggle/submissions/submissions_2026-12-22.json).
 

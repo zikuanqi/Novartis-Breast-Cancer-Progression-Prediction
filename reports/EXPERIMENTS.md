@@ -210,3 +210,10 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - `prvsiyan/breasts-and-hope` 最新探针表明确：他们的 `first ensemble` trial C≈0.76；cautious heads / 删列 / 先验规则均伤害 trial；两份强配方各一半 trial→总 LB 仍 0.71；committee+TabPFN trial→0.70；kernel rankers trial→0.70。与我们的实测一致：**trial 最强约 0.76，堆叠其他族不提高**。
 - `kozykappa/breasts-hope-0-71-lb-trial-cox-ensemble` 新版本尝试给 trial 加 survival-residual ExtraTrees/compact Cox 等，但作者注明隐藏成绩未知；v8 的负结果说明至少 PJW-horizon 这一族不适合 trial。未把这些未经验证的改动加入最终候选。
 - 新讨论仍无官方额外规则/标签说明；结论不变：registry 用重复 CV，trial 用单组常数探针，避免追逐 0.71 平台上的 LB 噪声。
+
+### J.3 v10 平衡 trial 集成（第三次提交）
+
+- **60244490**（kernel version **11**；配置名 v10）：registry 保持四成员 CV 混合；trial 取 **50% kaliden_wide + 50% Cao 六家族**（Cao 六家族权重按 0.26/0.16/0.10/0.08/0.10/0.30 等比乘 0.5，再加 wide 0.5）。**Public LB = 0.71**。
+- 该组合此前未测（v4 为 35% wide + 65% Cao；v6/v7 为纯 wide；v3 为纯 Cao），两种单独 trial C 均约 0.76；等权混合按预期至少不劣，用作降低单一配方风险的最终候选。结果显示仍无法突破 0.71 的两位小数带，和所有其他完整候选不可分。
+- 版本说明：构建 v10 权重时第一次误用了 v6 的 trial 字典，产生了一个内容等同 v6 的中间 kernel **version 10**（未提交）；修正权重后重新 push 为 **version 11** 并提交，ref 60244490。两者不应混淆。
+- 2026-12-22 三次额度全部用完（v7、v8 probe、v10），Lifetime = **9**。当前本地 `final_weights.json` 与 Notebook 为 v10 配置（kernel version 11），`artifacts/final_weights_v10.json` 已保存。

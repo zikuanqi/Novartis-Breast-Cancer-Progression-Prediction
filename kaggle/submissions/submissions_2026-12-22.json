@@ -1,5 +1,14 @@
 ﻿[
   {
+    "ref": 60244490,
+    "fileName": "submission.csv",
+    "date": "2026-12-22T00:26:25.493000",
+    "description": "v10: registry CV blend; trial 50% kaliden_wide + 50% Cao six-family (balanced measured trial winners)",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
     "ref": 60243643,
     "fileName": "submission.csv",
     "date": "2026-12-22T00:12:24.820000",

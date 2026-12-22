@@ -325,3 +325,10 @@ kaggle competitions submit -c novartis-breastcancer `
 - 2026-12-22 官方提交 JSON：[kaggle/submissions/submissions_2026-12-22.json](../kaggle/submissions/submissions_2026-12-22.json)。
 
 **截至 2026-12-22 08:15 CST 的最终公开状态**：8 次实际提交（5 个完整候选 v1/v3/v4/v6/v7 公榜均 0.71；3 个诊断探针 v2=0.62、v5=0.63、v8=0.62）；推荐完整候选 **v1**（ref 60149145）与 **v6**（ref 60218699）。最新排行榜快照见 `reports/public_leaderboard_...` 与 `artifacts/leaderboard3/`；trial 最佳实测仍为 wide≈0.76，registry 六重复 CV 仍为 0.65751±0.00315。
+
+### 11.1 第三笔额度：v10 平衡 trial 集成
+
+- 用最后 1 次额度提交 **v10**（ref **60244490**，kernel version **11**）：registry 保持四成员 CV 混合；trial = 50% kaliden_wide + 50% Cao 六家族（两者单独实测 trial C 均约 0.76；等比缩放 Cao 权重后与 wide 各半）。Public LB 仍为 **0.71**。
+- 该等权 trial 集成是此前未测的中间点（v4 是 35/65，v6/v7 是 0/100，v3 是 100/0）；保留其作为最新候选用于降低单模型方差。v6 与 v10 都建议保留，若只能选两份 Final Submissions 则推荐 **v6（60218699）与 v10（60244490）**。
+- kernel version 10 是权重字典取错的中间版本（等同 v6，未提交）；正确配置是 version 11（ref 60244490），不要混淆。
+- **截至 2026-12-22 08:31 CST 的总账**：9 次实际提交；完整候选 v1/v3/v4/v6/v7/v10 公榜均 **0.71**；探针 v2=0.62、v5=0.63、v8=0.62；registry 6-repeat CV 0.65751±0.00315；trial 实测最佳约 0.76（wide 或 Cao 六家族；horizon 混入降至约 0.74）。当日 3 次额度已全部用完。

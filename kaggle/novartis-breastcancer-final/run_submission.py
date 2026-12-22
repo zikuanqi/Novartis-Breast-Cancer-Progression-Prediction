@@ -42,7 +42,7 @@ print("data root:", root, "| train:", train.shape, "| test:", test.shape,
       "| test studies:", test["STUDYTYPE"].value_counts().to_dict(), flush=True)
 T = train["PROGRESSDAY"].to_numpy(dtype=float)
 E = train["PROGRESS"].to_numpy(dtype=int)
-WEIGHTS = {"1": {"kaliden_wide": 1.0}, "2": {"cao_kernel_gap": 0.5, "pjw_hz_clin": 0.35, "pjw_hz_meas": 0.1, "cao_cataft_ms": 0.05}}
+WEIGHTS = {"1": {"cao_kernel_poly": 0.13, "cao_kernel_gap": 0.08, "cao_splinepair": 0.05, "cao_pair_enet": 0.04, "cao_coxridge": 0.05, "cao_cataft_ms": 0.15, "kaliden_wide": 0.5}, "2": {"cao_kernel_gap": 0.5, "pjw_hz_clin": 0.35, "pjw_hz_meas": 0.1, "cao_cataft_ms": 0.05}}
 print("member weights:", WEIGHTS, flush=True)
 t0 = time.perf_counter()
 model = FinalEnsemble(WEIGHTS, full_fit=True, verbose=True)

@@ -1,0 +1,17 @@
+{
+  "1": {
+    "cao_kernel_poly": 0.13,
+    "cao_kernel_gap": 0.08,
+    "cao_splinepair": 0.05,
+    "cao_pair_enet": 0.04,
+    "cao_coxridge": 0.05,
+    "cao_cataft_ms": 0.15,
+    "kaliden_wide": 0.5
+  },
+  "2": {
+    "cao_kernel_gap": 0.5,
+    "pjw_hz_clin": 0.35,
+    "pjw_hz_meas": 0.1,
+    "cao_cataft_ms": 0.05
+  }
+}
