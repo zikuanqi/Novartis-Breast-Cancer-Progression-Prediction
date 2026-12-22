@@ -236,3 +236,9 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 新模型在 V1 10×5 OOF 中：Poly2Kernel 0.65373、GapPoly2 0.65359、SplinePair 0.65244、PairENet 0.65223、CoxRidge 0.65068、CatAFT 0.64645、V1 ensemble 0.65390；C3 discrete hazard 5×5 OOF = 0.65233；Wide/Trio/Day100/DK 阶段均无 Traceback。
 - 输出 `submission.csv` 6 行，203 字节，列名 USUBJID,prediction，数值有限并在 [0,1]；通过 `scripts/check_submission.py` 格式检查。完整日志保存 `artifacts/v13_cpu_logs.txt`、`artifacts/v13_cpu_output/` 及 `kaggle/submissions/v13_cpu_kernel_logs.txt`。
 - GPU 版当时仍 queued；CPU 已足以作为待提交候选。今天额度为 0（Lifetime=9）；计划北京时间 2026-12-23 08:00 重置后提交 CPU version 1，并用真实 LB 验证是否达到 0.72。
+
+### K.3 GPU 复跑交叉核对
+
+- `zikuanqi/novartis-peak-072-v13` version 1 于 2026-12-22 19:45 CST **COMPLETE**，日志确认 `DEVICE=cuda`、`KAGGLE=True`、`SurvPFN=True`，总耗时 576.7 秒，无 Traceback。
+- GPU 与 CPU 的 `submission.csv` 逐元素完全相同（6 行、USUBJID/prediction，max abs diff = 0.0），V1 10×5 OOF ensemble 均 0.65390。
+- 两套日志分别保存 `artifacts/v13_cpu_logs.txt`、`artifacts/v13_gpu_logs.txt` 与 `kaggle/submissions/v13_cpu_kernel_logs.txt`、`kaggle/submissions/v13_gpu_kernel_logs.txt`。至此 V13 Peak-072 独立复跑已通过 CPU/GPU 双版本校验；待 08:00 CST 提交核验 Public LB。
