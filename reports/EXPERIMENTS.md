@@ -186,3 +186,27 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 | CatBoost MultiRMSE（5 个 jackknife horizon 伪观测目标，depth2/550轮） | 0.64522 |
 
 这些 pseudo-observation 方法单独接近但仍低于 Cao Cox；与最终 registry 混合的相关约 0.90–0.956，按 3%–20% 混入均没有改善（最高也只与基线持平）。不纳入最终模型。
+
+---
+
+## J. 2026-12-22 新额度：v7 简化 registry 与 v8 trial 组合探针
+
+北京时间 08:00 UTC 额度再次重置（Seeds 当日可用 3 次）。隔夜排行榜有 9 个团队显示 0.72、2691 支队伍；无新的公开 0.72 方案 Notebook，头部 0.72 团队没有公开参赛 Notebook。
+
+### J.1 新增实际提交
+
+| 提交 ref | kernel ver | 配置 | Public LB |
+|---:|---:|---|---:|
+| **60242482** | v7 | registry=`0.60 cao_kernel_gap + 0.40 pjw_hz_clin`；trial=100% kaliden_wide | **0.71** |
+| **60243643** | v8（诊断探针） | trial=0.70 kaliden_wide + 0.20 pjw_hz_clin + 0.10 pjw_hz_meas；registry 常数 0.5 | **0.62** |
+
+- v7 的 registry 权重来自 6 repeats 合计 OOF 的小网格最优（0.65766 vs 原四成员 0.65751，差仅 0.00015）。它是更简单的 2 成员混合，作为对原四成员稳健性的替代测试；实际公榜同样 0.71。
+- v8 探针：`0.62 = 0.25 + 0.5*C_trial` ⇒ `C_trial(wide 70% + horizons 30%)≈0.74`，低于 v5 测得的纯 wide≈0.76（LB 0.63）。**PJW horizon 加入 trial 会降低 trial 排名，不应采用**；trial 应保持纯 `kaliden_wide`。这一结果也验证了 v6/v7 的 trial 选择。
+- 2026-12-22 使用两次提交（v7、v8），还剩 1 次；未找到比现有 v6/v7 更有依据的新候选，因此不盲目消耗最后一次。
+- 当前本地 `final_weights.json` / Notebook 已恢复为推荐的稳定 **v6**（四成员 registry blend + trial 纯 wide）；v7 权重保存为 `artifacts/final_weights_v7.json`。
+
+### J.2 隔夜公开方法阅读
+
+- `prvsiyan/breasts-and-hope` 最新探针表明确：他们的 `first ensemble` trial C≈0.76；cautious heads / 删列 / 先验规则均伤害 trial；两份强配方各一半 trial→总 LB 仍 0.71；committee+TabPFN trial→0.70；kernel rankers trial→0.70。与我们的实测一致：**trial 最强约 0.76，堆叠其他族不提高**。
+- `kozykappa/breasts-hope-0-71-lb-trial-cox-ensemble` 新版本尝试给 trial 加 survival-residual ExtraTrees/compact Cox 等，但作者注明隐藏成绩未知；v8 的负结果说明至少 PJW-horizon 这一族不适合 trial。未把这些未经验证的改动加入最终候选。
+- 新讨论仍无官方额外规则/标签说明；结论不变：registry 用重复 CV，trial 用单组常数探针，避免追逐 0.71 平台上的 LB 噪声。

@@ -22,6 +22,7 @@ artifacts/*
 !artifacts/final_weights_v3.json
 !artifacts/final_weights_v4.json
 !artifacts/final_weights_v6.json
+!artifacts/final_weights_v7.json
 !artifacts/final_cv_summary.json
 !artifacts/fresh_seed_validation.json
 !artifacts/experiment_results.json

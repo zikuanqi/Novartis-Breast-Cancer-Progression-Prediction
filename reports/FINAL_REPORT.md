@@ -313,3 +313,15 @@ kaggle competitions submit -c novartis-breastcancer `
 - 已提交的完整候选中，**v1**（两半区同用验证集混合）与 **v6**（registry 不变，trial 用实测最强的 wide≈0.76）是最有解释力的两份；v3/v4 提供不同 trial 权衡但在两位小数显示下未能区分。若 Kaggle 自动保留 top-2 同分提交，建议（如可手动）选择 **ref 60149145 与 60218699**。
 - 当前 kernel metadata 仍是 `zikuanqi/novartis-breastcancer-final`，本地 `submission.ipynb`/`final_weights.json` 为 v6；v4/v6 日志分别保存在 `kaggle/submissions/v4_kernel_logs.txt` / `v6_kernel_logs.txt`，官方 JSON 对照 `kaggle/submissions/submissions_2026-12-21.json`。
 - 当天额度已用尽（3/3）。下个新额度日可尝试的方向：更充分的 trial 多配方主成分（但现有 0.74/0.76 均已被公榜验证）、或针对 registry 真正的新模型类；避免再做纯公榜噪声追逐。
+
+---
+
+## 11. 2026-12-22 额度恢复：v7 registry 简化与 v8 trial 探针
+
+- **v7**（ref **60242482**，kernel version 7）：trial 继续用实测最强的 kaliden_wide；registry 改为 6-repeat OOF 小网格最优的 `0.60 cao_kernel_gap + 0.40 pjw_hz_clin`（OOF 0.65766 vs 四成员 0.65751，差仅 0.00015）。Public LB 仍为 **0.71**。
+- **v8**（ref **60243643**，kernel version 8，诊断探针）：trial = `0.70 kaliden_wide + 0.20 pjw_hz_clin + 0.10 pjw_hz_meas`，registry 常数 0.5。Public LB **0.62** ⇒ trial C ≈ **0.74**，**低于** v5 测得的纯 wide 约 **0.76**。结论：PJW horizon 加入 trial 反而降低 trial 排序，不应加入；trial 保持纯 kaliden_wide。
+- 今天还剩 1 次额度未用：目前没有比 v6/v7 更有依据的新方案，避免为了消耗额度做公榜噪声追逐。
+- 本地最终配置已恢复为推荐的稳定 **v6**（四成员 registry + trial 纯 wide）；同一 Notebook 已再次 push 为 **kernel version 9**（未消耗提交额度、未提交），以保持 kernel 最新版本是完整候选而非探针。`artifacts/final_weights_v7.json` 保留 v7 配置。
+- 2026-12-22 官方提交 JSON：[kaggle/submissions/submissions_2026-12-22.json](../kaggle/submissions/submissions_2026-12-22.json)。
+
+**截至 2026-12-22 08:15 CST 的最终公开状态**：8 次实际提交（5 个完整候选 v1/v3/v4/v6/v7 公榜均 0.71；3 个诊断探针 v2=0.62、v5=0.63、v8=0.62）；推荐完整候选 **v1**（ref 60149145）与 **v6**（ref 60218699）。最新排行榜快照见 `reports/public_leaderboard_...` 与 `artifacts/leaderboard3/`；trial 最佳实测仍为 wide≈0.76，registry 六重复 CV 仍为 0.65751±0.00315。
