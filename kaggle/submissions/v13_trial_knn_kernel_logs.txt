@@ -1,0 +1,46 @@
+﻿Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.5), please consider upgrading to the latest version (2.2.6)
+[{"stream_name":"stdout","time":7.9103346089999995,"data":"=== NOVARTIS BC V13 PEAK-0.72+ | DEVICE=cpu | KAGGLE=True ===\n"}
+,{"stream_name":"stdout","time":8.992989166,"data":"Train=1146 | Test=6 (ST1=3, ST2=3)\n"}
+,{"stream_name":"stdout","time":19.552157466,"data":"[1/6] Exact Wide Panel + Day100 + SurvPFN=True (10.6s)\n"}
+,{"stream_name":"stdout","time":55.850613161,"data":"[2/6] Exact Roman M Clinical Cox Trio (5-seed) fitted (36.3s)\n"}
+,{"stream_name":"stdout","time":56.796265848,"data":"[3/6] Exact DK (Malyshev Danil) fitted (0.9s)\n"}
+,{"stream_name":"stdout","time":56.876958945,"data":"Data root: /kaggle/input/competitions/novartis-breastcancer | train=(1146, 295) | test=(6, 293) | STUDYTYPE={1: 3, 2: 3}\n"}
+,{"stream_name":"stdout","time":57.668941362,"data":"Usable pure biological FE v3 features: 155 (0.9s)\n"}
+,{"stream_name":"stdout","time":57.668976751,"data":"DEVICE=cpu | N_REPEATS=10\n"}
+,{"stream_name":"stdout","time":113.95846387899999,"data":"  [Poly2Kernel ] w=0.26 | 10x5 OOF C = 0.65373 �� 0.00092 (56.3s)\n"}
+,{"stream_name":"stdout","time":166.449896555,"data":"  [GapPoly2    ] w=0.16 | 10x5 OOF C = 0.65359 �� 0.00088 (52.5s)\n"}
+,{"stream_name":"stdout","time":199.804424322,"data":"  [SplinePair  ] w=0.10 | 10x5 OOF C = 0.65244 �� 0.00091 (33.4s)\n"}
+,{"stream_name":"stdout","time":268.325983232,"data":"  [PairENet    ] w=0.08 | 10x5 OOF C = 0.65223 �� 0.00077 (68.5s)\n"}
+,{"stream_name":"stdout","time":295.20489554,"data":"  [CoxRidge    ] w=0.10 | 10x5 OOF C = 0.65068 �� 0.00107 (26.9s)\n"}
+,{"stream_name":"stdout","time":385.589070951,"data":"  [CatAFT      ] w=0.30 | 10x5 OOF C = 0.64645 �� 0.00098 (90.4s)\n"}
+,{"stream_name":"stdout","time":385.613167125,"data":"\n"}
+,{"stream_name":"stdout","time":385.613200065,"data":"\u003e\u003e\u003e LIVE 10x5 OOF ENSEMBLE C-INDEX: 0.65390 �� 0.00090\n"}
+,{"stream_name":"stdout","time":385.621675412,"data":"\n"}
+,{"stream_name":"stdout","time":385.621701002,"data":"Saved verified submission to /tmp/v1_exact_out_wquplozx/submission.csv: shape=(6, 2) | total elapsed=328.8s\n"}
+,{"stream_name":"stdout","time":385.626651711,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":385.626676011,"data":"4795cdeb28d919b0    0.666667\n"}
+,{"stream_name":"stdout","time":385.626680911,"data":"5cb6a749c9ebbc49    1.000000\n"}
+,{"stream_name":"stdout","time":385.626685081,"data":"615ce78eb40c918b    1.000000\n"}
+,{"stream_name":"stdout","time":385.626688931,"data":"6ce13da84ac72202    0.333333\n"}
+,{"stream_name":"stdout","time":385.626692881,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stdout","time":385.626696851,"data":"be3f914c85201df6    0.666667\n"}
+,{"stream_name":"stdout","time":385.633075289,"data":"[4/6] Exact V1 Probit Ensemble (10x5 + Full) done (328.8s)\n"}
+,{"stream_name":"stdout","time":448.872011158,"data":"[5/6] Clean C3 8-Interval Discrete-Time Hazard 5x5 OOF=0.65233 (63.2s)\n"}
+,{"stream_name":"stdout","time":467.715426352,"data":"[6/6] Wide_Clin_Super \u0026 Compact heads done (18.8s)\n"}
+,{"stream_name":"stdout","time":468.878361939,"data":"PROBE V13 trial-kNN: registry rows constant 0.5; trial rows smoothed\n"}
+,{"stream_name":"stdout","time":468.87909759,"data":"\n"}
+,{"stream_name":"stdout","time":468.87911385,"data":"Saved verified V13 PEAK-0.72+ submission.csv: shape=(6, 2) | elapsed=468.1s\n"}
+,{"stream_name":"stdout","time":468.880013999,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":468.880030069,"data":"4795cdeb28d919b0    1.000000\n"}
+,{"stream_name":"stdout","time":468.880034869,"data":"5cb6a749c9ebbc49    0.500000\n"}
+,{"stream_name":"stdout","time":468.880038989,"data":"615ce78eb40c918b    0.666667\n"}
+,{"stream_name":"stdout","time":468.88005396,"data":"6ce13da84ac72202    0.500000\n"}
+,{"stream_name":"stdout","time":468.880057429,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stdout","time":468.880060369,"data":"be3f914c85201df6    0.500000\n"}
+,{"stream_name":"stderr","time":471.869641069,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":471.869673039,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":472.077735057,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":472.077759017,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":472.887933585,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":473.4310911,"data":"[NbConvertApp] Writing 642637 bytes to __results__.html\n"}
+]

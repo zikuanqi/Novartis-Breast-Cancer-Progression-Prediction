@@ -269,3 +269,10 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 该澄清为合法 trial/registry domain adaptation 提供方向：测试时按 trial 分布做特征标准化/分位数对齐、密度比/相似度加权、无标签自适应特征选择、自训练伪标签，均需在 Notebook 内由数据计算得到，不能手写测试标签。
 - 截至 2026-12-23 20:53，`AgingLab.com` 仍为唯一 0.77（17 次提交），无公开方法说明；其余均 0.72。检索未发现新的公开 trial 适配 Notebook 或 0.77 配方。`denpugovkin/v13-and-compact-survival-ranks-by-study` v2 只在本地比较 V13 registry 的 compact challenger，历史公榜0.71，无新的已证实提升。
 - 下一额度周期的候选优先：在不改 V13 registry（已推约0.68）的前提下，只在 trial 上测试无监督域适配；先做 trial-only 探针（0.63 是 V13 trial 基线），再决定是否进入完整候选。
+
+### K.8 待提交：V13 trial kNN 无监督平滑探针
+
+- 新 kernel `kaggle/novartis-v13-trial-knn/`（`zikuanqi/novartis-v13-trial-knn`）：在原 V13 trial 最终排名上，用 **无标签 trial 测试特征的 20 维 PCA（在 registry-train + trial-test 的 115 个 wide clinical fields 上共享拟合）** 找每个 trial 病人的 20 个最近邻，按 `0.85*自身rank + 0.15*邻居平均rank` 平滑，再转回 rank01；registry 预测置 0.5 作为 trial-only 探针。
+- version 1 注入位置导致断言行语法错误（未提交）；修正后 version 2 push，**可见测试集只有 3 个 trial 行，n_te1<60，适配分支不执行**（本地输出与 V13 trial probe 相同），因此在本机用全部 1146 行模拟该分支：115 个字段、矩阵有限、PCA 20维与 kNN 20邻居均正常。
+- 这次适配只在 hidden 测试 rerun 时触发（预计 ~346 个 trial）；等下一次额度重置后提交 trial-only，与 V13 trial baseline 的 Public LB 0.63 (C_trial≈0.76) 比较。若未超过，则丢弃；若提升，再构造保持 V13 registry 的完整候选。日志 `artifacts/v13_trial_knn_logs.txt` / `kaggle/submissions/v13_trial_knn_kernel_logs.txt`。
+- 2026-12-23 额度仍为 0（Lifetime=12）；本探针 kernel version 2 已完成，候选待提交。
