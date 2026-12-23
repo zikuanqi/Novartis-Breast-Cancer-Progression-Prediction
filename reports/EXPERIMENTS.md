@@ -262,3 +262,10 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 结合 V13 总分 0.72：`C_registry(V13) ≈ 2×0.72 − 0.76 = 0.68`（总分舍入下区间约 0.67–0.69）。这与旧 v10 的公开 registry 约 0.66–0.67 相比，**V13 的 0.72 提升主要来自 registry**；trial 仍是 0.76 平台。后续若想突破 0.72，需要重点改进 trial 半区（或继续提高 V13 registry）。
 - 新增公开榜观察：2026-12-23 晚排行榜第 1 名 `AgingLab.com` 显示 **0.77**（17 次提交），但其成员无公开 Notebook/讨论披露方法；其余前列仍 0.72。0.77 也可能是 public LB 过拟合/私有技巧，**未发现可验证的公开方案，不将其当作可复现目标**。
 - 2026-12-23 的 3 次额度已用完（V13 0.72 提交、V13+v10 0.71、V13 trial probe 0.63）；Lifetime=12。目标：用 trial 探针结论指导下一次新模型/集成。
+
+### K.7 规则澄清与下一步 trial 方向
+
+- Organizer `Christoph` 于 2026-12-23 07:54 UTC 在讨论 771221（“Is unsupervised domain adaptation using unlabeled test features permitted?”）回复：规则没有特别禁止这类做法；相关限制是 Section C(4)(b) 禁止手标/人工预测 validation 或 test records；**unsupervised use of test features 或使用模型自身预测作伪标签通常是允许的**，前提是全部在提交 Notebook 内运行、只用 rerun 时提供的数据、不使用人工标签或违规外部数据、完全可复现；主办方保留对不公平做法的审查权。讨论 771666 的社区回复也支持在推理时用测试特征做 preprocessing 适配。
+- 该澄清为合法 trial/registry domain adaptation 提供方向：测试时按 trial 分布做特征标准化/分位数对齐、密度比/相似度加权、无标签自适应特征选择、自训练伪标签，均需在 Notebook 内由数据计算得到，不能手写测试标签。
+- 截至 2026-12-23 20:53，`AgingLab.com` 仍为唯一 0.77（17 次提交），无公开方法说明；其余均 0.72。检索未发现新的公开 trial 适配 Notebook 或 0.77 配方。`denpugovkin/v13-and-compact-survival-ranks-by-study` v2 只在本地比较 V13 registry 的 compact challenger，历史公榜0.71，无新的已证实提升。
+- 下一额度周期的候选优先：在不改 V13 registry（已推约0.68）的前提下，只在 trial 上测试无监督域适配；先做 trial-only 探针（0.63 是 V13 trial 基线），再决定是否进入完整候选。
