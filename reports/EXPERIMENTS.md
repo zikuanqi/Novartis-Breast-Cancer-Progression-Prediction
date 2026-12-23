@@ -242,3 +242,9 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - `zikuanqi/novartis-peak-072-v13` version 1 于 2026-12-22 19:45 CST **COMPLETE**，日志确认 `DEVICE=cuda`、`KAGGLE=True`、`SurvPFN=True`，总耗时 576.7 秒，无 Traceback。
 - GPU 与 CPU 的 `submission.csv` 逐元素完全相同（6 行、USUBJID/prediction，max abs diff = 0.0），V1 10×5 OOF ensemble 均 0.65390。
 - 两套日志分别保存 `artifacts/v13_cpu_logs.txt`、`artifacts/v13_gpu_logs.txt` 与 `kaggle/submissions/v13_cpu_kernel_logs.txt`、`kaggle/submissions/v13_gpu_kernel_logs.txt`。至此 V13 Peak-072 独立复跑已通过 CPU/GPU 双版本校验；待 08:00 CST 提交核验 Public LB。
+
+### K.4 提交与公开 LB（2026-12-23）
+
+- 08:00 UTC 额度恢复后提交 `novartis-peak-072-v13-cpu` version 1，**ref 60299996；Public LB = 0.72**（COMPLETE）。Kaggle 用隐藏测试重跑约 20 分钟。累计提交 10 次，今日剩 2 次。
+- 这是本项目首次实际超过 0.71：公开 V13 配方在我们的账号可复现得到 0.72，CPU/GPU 可见样本输出一致。
+- 官方 JSON：`kaggle/submissions/submissions_2026-12-23.json`；提交日志：`kaggle/submissions/submit_v13_cpu.log`。

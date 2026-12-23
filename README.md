@@ -6,9 +6,9 @@
 >
 > **仅供竞赛研究。** 本项目不是临床或医疗工具，预测结果不得用于患者诊疗。
 
-**Snapshot / 当前快照: 2026-12-22 (Asia/Shanghai).** Nine Kaggle submissions; complete candidates v1/v3/v4/v6/v7/v10 all show **Public LB 0.71**; diagnostic probes v2/v5/v8 scored 0.62/0.63/0.62. The latest candidate is **v10**: the four-member CV registry ensemble plus a balanced trial ensemble of 50% `kaliden_wide` and 50% Cao six-family (both measured at trial C≈0.76). v6 (pure wide trial) is the simpler alternative, also 0.71. Registry evidence: **6-repeat OOF C-index = 0.65751 ± 0.00315** (simpler v7 grid variant 0.65766).
+**Snapshot / 当前快照: 2026-12-23 (Asia/Shanghai).** Ten Kaggle submissions. **New best Public LB = 0.72** with an independently reproduced Apache-2.0 **V13 Peak-072** kernel (ref `60299996`, `zikuanqi/novartis-peak-072-v13-cpu` version 1, CPU, SurvivalPFN enabled). Previous complete candidates v1/v3/v4/v6/v7/v10 scored 0.71; diagnostic probes v2/v5/v8 scored 0.62/0.63/0.62. Registry evidence for the earlier CV-selected blend: **6-repeat OOF C-index = 0.65751 ± 0.00315**.
 
-**当前状态（2026-12-22，北京时间）：** 已实际提交 9 次；完整候选 v1/v3/v4/v6/v7/v10 的 **Public LB 均为 0.71**，v2/v5/v8 是诊断探针（0.62/0.63/0.62）。最新候选 **v10**：registry 四成员 CV 最优混合 + trial 的 50% `kaliden_wide` + 50% Cao 六家族（两者实测 trial C 均约 0.76，等权平均降低单模型风险）。v6 为 trial 纯 wide 的简单替代。v7 的 trial 相同，registry 为更简洁的 0.60 gap + 0.40 horizon 混合，同样 0.71。v8 探针（trial=70% wide+30% horizon）0.62⇒trial C≈0.74，说明 horizon 加入 trial 反而降低 trial 表现，故不采用。若可手动选择 Final Submissions，推荐 **v6 与 v10**。
+**当前状态（2026-12-23，北京时间）：** 已实际提交 10 次；**当前最佳是 V13 Peak-072 复现（ref 60299996）：Public LB 0.72**。V13 使用按 `STUDYTYPE` 路由的 7 类模型加权混合，包含 Wide Clinical Panel、Clinical Cox Trio、Day-100 SurvivalPFN、V1 10×5 probit ensemble、离散时间 hazard CatBoost、DK 等；源码与归属见 [`kaggle/novartis-peak-072-v13-cpu/`](kaggle/novartis-peak-072-v13-cpu/README.md)。此前的 v1/v3/v4/v6/v7/v10 Public LB 均为 0.71，v2/v5/v8 是诊断探针（0.62/0.63/0.62）；旧版 `final_weights.json` / `submission.ipynb` 仍为 v10（0.71），是新最佳之前的自有 CV 集成基线。若可手动选择 Final Submissions，当前首选 **ref 60299996（V13）**，另一份可在 v6/v10 中选取。
 
 ---
 
@@ -317,6 +317,7 @@ The registry blend won all 6 repeats against the best single model (average +0.0
 | 60242482 | v7 | registry=0.60 cao_kernel_gap + 0.40 pjw_hz_clin; trial=100% kaliden_wide | **0.71** |
 | 60243643 | v8 probe | trial=70% wide + 20% hz_clin + 10% hz_meas, registry constant 0.5 | **0.62** |
 | 60244490 | v10 | registry=v6 four-member blend; trial=50% kaliden_wide + 50% Cao six-family | **0.71** |
+| 60299996 | V13 CPU | reproduced public V13 Peak-072 7-family per-study blend (SurvivalPFN enabled) | **0.72** |
 
 Evidence files: [reports/FINAL_REPORT.md](reports/FINAL_REPORT.md), [reports/EXPERIMENTS.md](reports/EXPERIMENTS.md), [reports/official_pages/](reports/official_pages/), [kaggle/submissions/](kaggle/submissions/), [kaggle/submissions/submissions_2026-12-21.json](kaggle/submissions/submissions_2026-12-21.json), [kaggle/submissions/submissions_2026-12-22.json](kaggle/submissions/submissions_2026-12-22.json).
 

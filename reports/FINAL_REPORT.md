@@ -332,3 +332,13 @@ kaggle competitions submit -c novartis-breastcancer `
 - 该等权 trial 集成是此前未测的中间点（v4 是 35/65，v6/v7 是 0/100，v3 是 100/0）；保留其作为最新候选用于降低单模型方差。v6 与 v10 都建议保留，若只能选两份 Final Submissions 则推荐 **v6（60218699）与 v10（60244490）**。
 - kernel version 10 是权重字典取错的中间版本（等同 v6，未提交）；正确配置是 version 11（ref 60244490），不要混淆。
 - **截至 2026-12-22 08:31 CST 的总账**：9 次实际提交；完整候选 v1/v3/v4/v6/v7/v10 公榜均 **0.71**；探针 v2=0.62、v5=0.63、v8=0.62；registry 6-repeat CV 0.65751±0.00315；trial 实测最佳约 0.76（wide 或 Cao 六家族；horizon 混入降至约 0.74）。当日 3 次额度已全部用完。
+
+---
+
+## 12. 2026-12-23：V13 Peak-072 独立复跑成功，Public LB = 0.72
+
+- 2026-12-22 晚公开 Notebook 首次报告 0.72：`caoyupeng (SpeedSci)/novartis-bc-v13-peak-072`；`areebbb/novartis-what-survives-distribution-shift-0-72` 的 V18 说明其最终预测复现自 V13，并报告 0.72。我们按其 Apache-2.0 源码建立独立 Kaggle 复跑 kernel（附件：竞赛数据 + `leoprovorov/survivalpfn-v01-offline`；GPU/CPU 两版；不改模型/权重/seed）。
+- 复跑验证：CPU 版 12.2 分钟、GPU 版 9.6 分钟均 COMPLETE；`KAGGLE=True`、`SurvPFN=True`、无 Traceback。两版 `submission.csv` 逐元素相同，V1 10×5 OOF ensemble 0.65390，离散 hazard 5×5 OOF 0.65233；结果与日志保存在 `artifacts/v13_*`、`kaggle/submissions/v13_*_kernel_logs.txt`。
+- **2026-12-23 08:00 UTC 额度恢复后提交 CPU 版 `novartis-peak-072-v13-cpu` version 1；ref = 60299996，Public LB = 0.72（SubmissionStatus.COMPLETE）**。Kaggle 用隐藏测试重新运行了约 20 分钟（08:00:44 创建，08:21 评分完成）；剩余 2 次额度。
+- 累计提交 **10 次**；此前 v1/v3/v4/v6/v7/v10 为 0.71，v2/v5/v8 为 0.62/0.63/0.62。**当前最佳候选为 V13（ref 60299996）**；若可手动选择 Final Submissions，请优先选择它，另一份可在 v6（60218699）或 v10（60244490）中选。
+- V13 采用了新的 trial/registry 路由模型（Wide Clinical Panel、Cox Trio、Day-100 SurvivalPFN、V1 10×5、离散 hazard、DK 等），其 Public LB 0.72 已在我们账号实证；旧版自有 CV blend（0.65751±0.00315）仍保留为可解释基线。
