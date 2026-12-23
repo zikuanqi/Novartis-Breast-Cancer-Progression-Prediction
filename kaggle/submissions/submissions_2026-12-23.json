@@ -1,6 +1,15 @@
 ﻿Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.5), please consider upgrading to the latest version (2.2.6)
 [
   {
+    "ref": 60334076,
+    "fileName": "submission.csv",
+    "date": "2026-12-23T12:32:18.690000",
+    "description": "diagnostic: V13 trial-only probe; registry constant 0.5",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.63",
+    "privateScore": ""
+  },
+  {
     "ref": 60303649,
     "fileName": "submission.csv",
     "date": "2026-12-23T00:41:31.387000",

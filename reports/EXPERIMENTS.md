@@ -254,3 +254,11 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 新 kernel `zikuanqi/novartis-v13-plus-v10-ensemble`（注意实际 slug 为 `plus`，因为 title “Novartis V13 plus V10 Ensemble” 生成）version 1：先跑现有 v10（约 67.5s），随后在独立子进程中原样运行 V13（约 631.8s），最后在每个 `STUDYTYPE` 内按 `0.75*rank01(V13)+0.25*rank01(v10)` 合成。运行完成，日志确认 V13 与最终 blend 均成功写出，SurvPFN=True。
 - **提交 ref 60303649，Public LB = 0.71**，低于纯 V13 的 0.72。可能原因：V13 已包含 Wide Clinical Panel 与 V1 probit 等类似信息，再混入旧 v10 稀释其提升/增加噪声。**不采用**；当前最佳保持 V13 ref 60299996 = 0.72。
 - 2026-12-23 使用 2 次额度（V13 0.72、V13+v10 0.71），还剩 1 次；已有 0.72 后不再为消耗额度做没有依据的提交。
+
+### K.6 V13 trial-only 探针（第 3 次额度）
+
+- 新增 `kaggle/novartis-v13-trial-probe/`：原样运行 V13，之后把 `STUDYTYPE==2` 的 registry 行预测置 0.5（第一次 version 1 因注入位于 `out_df` 定义之前而 `UnboundLocalError`，修复为 version 2 后 COMPLETE，662.0 秒）。
+- **提交 ref 60334076，Public LB = 0.63**。`0.63 = 0.25 + 0.5*C_trial` ⇒ **C_trial(V13)≈0.76**（与 v5 的纯 wide 探针 0.63 相同）。
+- 结合 V13 总分 0.72：`C_registry(V13) ≈ 2×0.72 − 0.76 = 0.68`（总分舍入下区间约 0.67–0.69）。这与旧 v10 的公开 registry 约 0.66–0.67 相比，**V13 的 0.72 提升主要来自 registry**；trial 仍是 0.76 平台。后续若想突破 0.72，需要重点改进 trial 半区（或继续提高 V13 registry）。
+- 新增公开榜观察：2026-12-23 晚排行榜第 1 名 `AgingLab.com` 显示 **0.77**（17 次提交），但其成员无公开 Notebook/讨论披露方法；其余前列仍 0.72。0.77 也可能是 public LB 过拟合/私有技巧，**未发现可验证的公开方案，不将其当作可复现目标**。
+- 2026-12-23 的 3 次额度已用完（V13 0.72 提交、V13+v10 0.71、V13 trial probe 0.63）；Lifetime=12。目标：用 trial 探针结论指导下一次新模型/集成。

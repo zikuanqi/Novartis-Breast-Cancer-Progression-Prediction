@@ -1,0 +1,19 @@
+{
+  "id": "zikuanqi/novartis-v13-trial-probe",
+  "title": "Novartis V13 Trial Probe",
+  "code_file": "novartis-v13-trial-probe.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "novartis-breastcancer"
+  ],
+  "dataset_sources": [
+    "leoprovorov/survivalpfn-v01-offline"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

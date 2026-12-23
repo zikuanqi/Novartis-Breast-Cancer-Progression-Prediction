@@ -347,3 +347,10 @@ kaggle competitions submit -c novartis-breastcancer `
 
 - 用当日第 2 次额度测试新 kernel `zikuanqi/novartis-v13-plus-v10-ensemble`（先 v10、再原样 V13，最后组内 `0.75*rank(V13)+0.25*rank(v10)`）；ref **60303649**，**Public LB 0.71**，低于纯 V13 的 0.72。结论：旧 v10 与 V13 重叠且会稀释 V13，不采用。
 - 截至 2026-12-23 09:02 CST：累计 11 次提交；**最佳仍为 V13 CPU version 1（ref 60299996）Public LB = 0.72**；今日剩 1 次额度；之前 0.71 候选均保留但不再推荐为最终首选。
+
+### 12.2 V13 trial-only 探针与新瓶颈
+
+- 第 3 次额度提交 trial 探针 `novartis-v13-trial-probe` version 2（registry 常数0.5），**ref 60334076，Public LB = 0.63** ⇒ **C_trial(V13)≈0.76**；结合总分 0.72，得 **C_registry(V13)≈0.68**。
+- 因此 V13 的 +0.01 总公榜提升来自 registry 半区（0.66→0.68），trial 仍停留在以 wide 为参照的约 0.76；`V13+v10` 集成（0.71）也说明旧 v10 会稀释 V13。下一步应围绕 trial 半区的新信号或比 V13 更强的 registry 模型。
+- 公开榜出现 `AgingLab.com` 0.77（17 次提交）；目前没有公开可读 Notebook/讨论说明其方法。其余队伍仍多为 0.72，需谨慎将其视作可能含 public LB 过拟合的结果，不据此宣称 0.77 可复现。
+- 2026-12-23 三次额度已用完（Lifetime=12）；下个额度周期需要新的、由试针指导的 trial 模型或 V13 registry 新模型。
