@@ -342,3 +342,8 @@ kaggle competitions submit -c novartis-breastcancer `
 - **2026-12-23 08:00 UTC 额度恢复后提交 CPU 版 `novartis-peak-072-v13-cpu` version 1；ref = 60299996，Public LB = 0.72（SubmissionStatus.COMPLETE）**。Kaggle 用隐藏测试重新运行了约 20 分钟（08:00:44 创建，08:21 评分完成）；剩余 2 次额度。
 - 累计提交 **10 次**；此前 v1/v3/v4/v6/v7/v10 为 0.71，v2/v5/v8 为 0.62/0.63/0.62。**当前最佳候选为 V13（ref 60299996）**；若可手动选择 Final Submissions，请优先选择它，另一份可在 v6（60218699）或 v10（60244490）中选。
 - V13 采用了新的 trial/registry 路由模型（Wide Clinical Panel、Cox Trio、Day-100 SurvivalPFN、V1 10×5、离散 hazard、DK 等），其 Public LB 0.72 已在我们账号实证；旧版自有 CV blend（0.65751±0.00315）仍保留为可解释基线。
+
+### 12.1 追加尝试：V13+v10 集成
+
+- 用当日第 2 次额度测试新 kernel `zikuanqi/novartis-v13-plus-v10-ensemble`（先 v10、再原样 V13，最后组内 `0.75*rank(V13)+0.25*rank(v10)`）；ref **60303649**，**Public LB 0.71**，低于纯 V13 的 0.72。结论：旧 v10 与 V13 重叠且会稀释 V13，不采用。
+- 截至 2026-12-23 09:02 CST：累计 11 次提交；**最佳仍为 V13 CPU version 1（ref 60299996）Public LB = 0.72**；今日剩 1 次额度；之前 0.71 候选均保留但不再推荐为最终首选。

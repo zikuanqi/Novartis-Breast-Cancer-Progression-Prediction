@@ -6,9 +6,9 @@
 >
 > **仅供竞赛研究。** 本项目不是临床或医疗工具，预测结果不得用于患者诊疗。
 
-**Snapshot / 当前快照: 2026-12-23 (Asia/Shanghai).** Ten Kaggle submissions. **New best Public LB = 0.72** with an independently reproduced Apache-2.0 **V13 Peak-072** kernel (ref `60299996`, `zikuanqi/novartis-peak-072-v13-cpu` version 1, CPU, SurvivalPFN enabled). Previous complete candidates v1/v3/v4/v6/v7/v10 scored 0.71; diagnostic probes v2/v5/v8 scored 0.62/0.63/0.62. Registry evidence for the earlier CV-selected blend: **6-repeat OOF C-index = 0.65751 ± 0.00315**.
+**Snapshot / 当前快照: 2026-12-23 (Asia/Shanghai).** Eleven Kaggle submissions. **New best Public LB = 0.72** with an independently reproduced Apache-2.0 **V13 Peak-072** kernel (ref `60299996`, `zikuanqi/novartis-peak-072-v13-cpu` version 1, CPU, SurvivalPFN enabled). Previous complete candidates v1/v3/v4/v6/v7/v10 scored 0.71; diagnostic probes v2/v5/v8 scored 0.62/0.63/0.62. A 75/25 rank ensemble of V13 with our old v10 was also tested (ref `60303649`) and scored **0.71**, so V13 is kept alone. Registry evidence for the earlier CV-selected blend: **6-repeat OOF C-index = 0.65751 ± 0.00315**.
 
-**当前状态（2026-12-23，北京时间）：** 已实际提交 10 次；**当前最佳是 V13 Peak-072 复现（ref 60299996）：Public LB 0.72**。V13 使用按 `STUDYTYPE` 路由的 7 类模型加权混合，包含 Wide Clinical Panel、Clinical Cox Trio、Day-100 SurvivalPFN、V1 10×5 probit ensemble、离散时间 hazard CatBoost、DK 等；源码与归属见 [`kaggle/novartis-peak-072-v13-cpu/`](kaggle/novartis-peak-072-v13-cpu/README.md)。此前的 v1/v3/v4/v6/v7/v10 Public LB 均为 0.71，v2/v5/v8 是诊断探针（0.62/0.63/0.62）；旧版 `final_weights.json` / `submission.ipynb` 仍为 v10（0.71），是新最佳之前的自有 CV 集成基线。若可手动选择 Final Submissions，当前首选 **ref 60299996（V13）**，另一份可在 v6/v10 中选取。
+**当前状态（2026-12-23，北京时间）：** 已实际提交 11 次；**当前最佳是 V13 Peak-072 复现（ref 60299996）：Public LB 0.72**。V13 使用按 `STUDYTYPE` 路由的 7 类模型加权混合，包含 Wide Clinical Panel、Clinical Cox Trio、Day-100 SurvivalPFN、V1 10×5 probit ensemble、离散时间 hazard CatBoost、DK 等；源码与归属见 [`kaggle/novartis-peak-072-v13-cpu/`](kaggle/novartis-peak-072-v13-cpu/README.md)。此前的 v1/v3/v4/v6/v7/v10 Public LB 均为 0.71，v2/v5/v8 是诊断探针（0.62/0.63/0.62）；旧版 `final_weights.json` / `submission.ipynb` 仍为 v10（0.71），是新最佳之前的自有 CV 集成基线。V13+v10 的 75/25 集成（ref 60303649）得 0.71，说明旧 blend 无法提升 V13；若可手动选择 Final Submissions，当前首选 **ref 60299996（V13）**，另一份可在 v6/v10 中选取。
 
 ---
 
@@ -318,6 +318,7 @@ The registry blend won all 6 repeats against the best single model (average +0.0
 | 60243643 | v8 probe | trial=70% wide + 20% hz_clin + 10% hz_meas, registry constant 0.5 | **0.62** |
 | 60244490 | v10 | registry=v6 four-member blend; trial=50% kaliden_wide + 50% Cao six-family | **0.71** |
 | 60299996 | V13 CPU | reproduced public V13 Peak-072 7-family per-study blend (SurvivalPFN enabled) | **0.72** |
+| 60303649 | V13+v10 ensemble | 0.75*rank(V13)+0.25*rank(v10) within study | **0.71** |
 
 Evidence files: [reports/FINAL_REPORT.md](reports/FINAL_REPORT.md), [reports/EXPERIMENTS.md](reports/EXPERIMENTS.md), [reports/official_pages/](reports/official_pages/), [kaggle/submissions/](kaggle/submissions/), [kaggle/submissions/submissions_2026-12-21.json](kaggle/submissions/submissions_2026-12-21.json), [kaggle/submissions/submissions_2026-12-22.json](kaggle/submissions/submissions_2026-12-22.json).
 

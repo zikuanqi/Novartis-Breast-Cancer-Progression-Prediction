@@ -248,3 +248,9 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 08:00 UTC 额度恢复后提交 `novartis-peak-072-v13-cpu` version 1，**ref 60299996；Public LB = 0.72**（COMPLETE）。Kaggle 用隐藏测试重跑约 20 分钟。累计提交 10 次，今日剩 2 次。
 - 这是本项目首次实际超过 0.71：公开 V13 配方在我们的账号可复现得到 0.72，CPU/GPU 可见样本输出一致。
 - 官方 JSON：`kaggle/submissions/submissions_2026-12-23.json`；提交日志：`kaggle/submissions/submit_v13_cpu.log`。
+
+### K.5 增量尝试：V13 + 自有 v10 组内 75/25 rank 集成（失败）
+
+- 新 kernel `zikuanqi/novartis-v13-plus-v10-ensemble`（注意实际 slug 为 `plus`，因为 title “Novartis V13 plus V10 Ensemble” 生成）version 1：先跑现有 v10（约 67.5s），随后在独立子进程中原样运行 V13（约 631.8s），最后在每个 `STUDYTYPE` 内按 `0.75*rank01(V13)+0.25*rank01(v10)` 合成。运行完成，日志确认 V13 与最终 blend 均成功写出，SurvPFN=True。
+- **提交 ref 60303649，Public LB = 0.71**，低于纯 V13 的 0.72。可能原因：V13 已包含 Wide Clinical Panel 与 V1 probit 等类似信息，再混入旧 v10 稀释其提升/增加噪声。**不采用**；当前最佳保持 V13 ref 60299996 = 0.72。
+- 2026-12-23 使用 2 次额度（V13 0.72、V13+v10 0.71），还剩 1 次；已有 0.72 后不再为消耗额度做没有依据的提交。

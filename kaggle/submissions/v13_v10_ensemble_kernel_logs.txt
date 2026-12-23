@@ -1,0 +1,128 @@
+﻿Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.5), please consider upgrading to the latest version (2.2.6)
+[{"stream_name":"stderr","time":7.390633212,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.390689699,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.437936066,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.437968964,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.437973232,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.437977225000001,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.181232248,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.181264713,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.181269643,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.181272888,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.442466086,"data":"Writing cao_probit_v1.py\n"}
+,{"stream_name":"stdout","time":10.463718041,"data":"Writing horizon_models.py\n"}
+,{"stream_name":"stdout","time":10.488375146,"data":"Writing pjw_features.py\n"}
+,{"stream_name":"stdout","time":10.507741827,"data":"Writing pjw_k1.py\n"}
+,{"stream_name":"stdout","time":10.538291114,"data":"Writing wide_public.py\n"}
+,{"stream_name":"stdout","time":10.570858249,"data":"Writing model_zoo.py\n"}
+,{"stream_name":"stdout","time":10.595160149,"data":"Writing final_ensemble.py\n"}
+,{"stream_name":"stdout","time":19.12532365,"data":"data root: /kaggle/input/competitions/novartis-breastcancer | train: (1146, 295) | test: (6, 293) | test studies: {1: 3, 2: 3}\n"}
+,{"stream_name":"stdout","time":19.126767518,"data":"member weights: {'1': {'cao_kernel_poly': 0.13, 'cao_kernel_gap': 0.08, 'cao_splinepair': 0.05, 'cao_pair_enet': 0.04, 'cao_coxridge': 0.05, 'cao_cataft_ms': 0.15, 'kaliden_wide': 0.5}, '2': {'cao_kernel_gap': 0.5, 'pjw_hz_clin': 0.35, 'pjw_hz_meas': 0.1, 'cao_cataft_ms': 0.05}}\n"}
+,{"stream_name":"stdout","time":28.48862918,"data":"[fit] cao_kernel_poly    weight=0.130 n_feat=155 7.2s\n"}
+,{"stream_name":"stdout","time":37.006221948,"data":"[fit] cao_kernel_gap     weight=0.500 n_feat=155 8.5s\n"}
+,{"stream_name":"stdout","time":38.421409935,"data":"[fit] cao_splinepair     weight=0.050 n_feat=155 1.4s\n"}
+,{"stream_name":"stdout","time":40.340468194,"data":"[fit] cao_pair_enet      weight=0.040 n_feat=155 1.9s\n"}
+,{"stream_name":"stdout","time":40.780329411,"data":"[fit] cao_coxridge       weight=0.050 n_feat=155 0.4s\n"}
+,{"stream_name":"stdout","time":48.976355159,"data":"[fit] cao_cataft_ms      weight=0.150 n_feat=155 8.2s\n"}
+,{"stream_name":"stdout","time":56.272284938,"data":"[fit] kaliden_wide       weight=0.500 n_feat=348 7.3s\n"}
+,{"stream_name":"stdout","time":68.160678534,"data":"[fit] pjw_hz_clin        weight=0.350 n_feat= 40 11.9s\n"}
+,{"stream_name":"stdout","time":83.971625534,"data":"[fit] pjw_hz_meas        weight=0.100 n_feat= 54 15.8s\n"}
+,{"stream_name":"stdout","time":86.675075439,"data":"saved /kaggle/working/submission.csv rows 6 elapsed_sec 67.5\n"}
+,{"stream_name":"stdout","time":86.675134327,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":86.675140832,"data":"4795cdeb28d919b0    0.833333\n"}
+,{"stream_name":"stdout","time":86.675144404,"data":"5cb6a749c9ebbc49    1.000000\n"}
+,{"stream_name":"stdout","time":86.675148008,"data":"615ce78eb40c918b    0.833333\n"}
+,{"stream_name":"stdout","time":86.675152175,"data":"6ce13da84ac72202    0.333333\n"}
+,{"stream_name":"stdout","time":86.675155613,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stdout","time":86.787003806,"data":"Writing v13_peak.py\n"}
+,{"stream_name":"stdout","time":86.994807515,"data":"[ensemble] starting V13 subprocess...\n"}
+,{"stream_name":"stdout","time":90.13742093,"data":"=== NOVARTIS BC V13 PEAK-0.72+ | DEVICE=cpu | KAGGLE=True ===\n"}
+,{"stream_name":"stdout","time":90.339926433,"data":"=== NOVARTIS BC V13 PEAK-0.72+ | DEVICE=cpu | KAGGLE=True ===\n"}
+,{"stream_name":"stdout","time":91.0332372,"data":"Train=1146 | Test=6 (ST1=3, ST2=3)\n"}
+,{"stream_name":"stdout","time":91.236168818,"data":"Train=1146 | Test=6 (ST1=3, ST2=3)\n"}
+,{"stream_name":"stdout","time":104.476577532,"data":"[1/6] Exact Wide Panel + Day100 + SurvPFN=True (13.4s)\n"}
+,{"stream_name":"stdout","time":104.679579362,"data":"[1/6] Exact Wide Panel + Day100 + SurvPFN=True (13.4s)\n"}
+,{"stream_name":"stdout","time":155.345356277,"data":"[2/6] Exact Roman M Clinical Cox Trio (5-seed) fitted (50.9s)\n"}
+,{"stream_name":"stdout","time":155.559449977,"data":"[2/6] Exact Roman M Clinical Cox Trio (5-seed) fitted (50.9s)\n"}
+,{"stream_name":"stdout","time":156.641832059,"data":"[3/6] Exact DK (Malyshev Danil) fitted (1.3s)\n"}
+,{"stream_name":"stdout","time":156.799644557,"data":"Data root: /kaggle/input/competitions/novartis-breastcancer | train=(1146, 295) | test=(6, 293) | STUDYTYPE={1: 3, 2: 3}\n"}
+,{"stream_name":"stdout","time":156.844834769,"data":"[3/6] Exact DK (Malyshev Danil) fitted (1.3s)\n"}
+,{"stream_name":"stdout","time":156.844873065,"data":"Data root: /kaggle/input/competitions/novartis-breastcancer | train=(1146, 295) | test=(6, 293) | STUDYTYPE={1: 3, 2: 3}\n"}
+,{"stream_name":"stdout","time":157.983984627,"data":"Usable pure biological FE v3 features: 155 (1.3s)\n"}
+,{"stream_name":"stdout","time":157.984022294,"data":"DEVICE=cpu | N_REPEATS=10\n"}
+,{"stream_name":"stdout","time":158.186986517,"data":"Usable pure biological FE v3 features: 155 (1.3s)\n"}
+,{"stream_name":"stdout","time":158.187023169,"data":"DEVICE=cpu | N_REPEATS=10\n"}
+,{"stream_name":"stdout","time":235.504276207,"data":"  [Poly2Kernel ] w=0.26 | 10x5 OOF C = 0.65373 �� 0.00092 (77.5s)\n"}
+,{"stream_name":"stdout","time":235.713336915,"data":"  [Poly2Kernel ] w=0.26 | 10x5 OOF C = 0.65373 �� 0.00092 (77.5s)\n"}
+,{"stream_name":"stdout","time":307.315165248,"data":"  [GapPoly2    ] w=0.16 | 10x5 OOF C = 0.65359 �� 0.00088 (71.8s)\n"}
+,{"stream_name":"stdout","time":307.524429605,"data":"  [GapPoly2    ] w=0.16 | 10x5 OOF C = 0.65359 �� 0.00088 (71.8s)\n"}
+,{"stream_name":"stdout","time":352.898449426,"data":"  [SplinePair  ] w=0.10 | 10x5 OOF C = 0.65244 �� 0.00091 (45.6s)\n"}
+,{"stream_name":"stdout","time":353.111728254,"data":"  [SplinePair  ] w=0.10 | 10x5 OOF C = 0.65244 �� 0.00091 (45.6s)\n"}
+,{"stream_name":"stdout","time":432.980711987,"data":"  [PairENet    ] w=0.08 | 10x5 OOF C = 0.65223 �� 0.00077 (80.1s)\n"}
+,{"stream_name":"stdout","time":433.190215437,"data":"  [PairENet    ] w=0.08 | 10x5 OOF C = 0.65223 �� 0.00077 (80.1s)\n"}
+,{"stream_name":"stdout","time":468.463983451,"data":"  [CoxRidge    ] w=0.10 | 10x5 OOF C = 0.65068 �� 0.00107 (35.5s)\n"}
+,{"stream_name":"stdout","time":468.677773823,"data":"  [CoxRidge    ] w=0.10 | 10x5 OOF C = 0.65068 �� 0.00107 (35.5s)\n"}
+,{"stream_name":"stdout","time":601.941779058,"data":"  [CatAFT      ] w=0.30 | 10x5 OOF C = 0.64645 �� 0.00098 (133.5s)\n"}
+,{"stream_name":"stdout","time":601.982311468,"data":"\n"}
+,{"stream_name":"stdout","time":601.982381824,"data":"\u003e\u003e\u003e LIVE 10x5 OOF ENSEMBLE C-INDEX: 0.65390 �� 0.00090\n"}
+,{"stream_name":"stdout","time":601.988809656,"data":"\n"}
+,{"stream_name":"stdout","time":601.988838067,"data":"Saved verified submission to /tmp/v1_exact_out_kn3dfruj/submission.csv: shape=(6, 2) | total elapsed=445.3s\n"}
+,{"stream_name":"stdout","time":601.990664977,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":601.990687676,"data":"4795cdeb28d919b0    0.666667\n"}
+,{"stream_name":"stdout","time":601.990693441,"data":"5cb6a749c9ebbc49    1.000000\n"}
+,{"stream_name":"stdout","time":601.990698425,"data":"615ce78eb40c918b    1.000000\n"}
+,{"stream_name":"stdout","time":601.990703183,"data":"6ce13da84ac72202    0.333333\n"}
+,{"stream_name":"stdout","time":601.990707788,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stdout","time":601.99071249,"data":"be3f914c85201df6    0.666667\n"}
+,{"stream_name":"stdout","time":601.997624697,"data":"[4/6] Exact V1 Probit Ensemble (10x5 + Full) done (445.4s)\n"}
+,{"stream_name":"stdout","time":602.151528777,"data":"  [CatAFT      ] w=0.30 | 10x5 OOF C = 0.64645 �� 0.00098 (133.5s)\n"}
+,{"stream_name":"stdout","time":602.151563186,"data":"\n"}
+,{"stream_name":"stdout","time":602.151569371,"data":"\u003e\u003e\u003e LIVE 10x5 OOF ENSEMBLE C-INDEX: 0.65390 �� 0.00090\n"}
+,{"stream_name":"stdout","time":602.151574938,"data":"\n"}
+,{"stream_name":"stdout","time":602.151579564,"data":"Saved verified submission to /tmp/v1_exact_out_kn3dfruj/submission.csv: shape=(6, 2) | total elapsed=445.3s\n"}
+,{"stream_name":"stdout","time":602.151584686,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":602.151589452,"data":"4795cdeb28d919b0    0.666667\n"}
+,{"stream_name":"stdout","time":602.151594115,"data":"5cb6a749c9ebbc49    1.000000\n"}
+,{"stream_name":"stdout","time":602.151599938,"data":"615ce78eb40c918b    1.000000\n"}
+,{"stream_name":"stdout","time":602.151604704,"data":"6ce13da84ac72202    0.333333\n"}
+,{"stream_name":"stdout","time":602.151609325,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stdout","time":602.151613962,"data":"be3f914c85201df6    0.666667\n"}
+,{"stream_name":"stdout","time":602.151619089,"data":"[4/6] Exact V1 Probit Ensemble (10x5 + Full) done (445.4s)\n"}
+,{"stream_name":"stdout","time":691.124159049,"data":"[5/6] Clean C3 8-Interval Discrete-Time Hazard 5x5 OOF=0.65233 (89.1s)\n"}
+,{"stream_name":"stdout","time":691.333594866,"data":"[5/6] Clean C3 8-Interval Discrete-Time Hazard 5x5 OOF=0.65233 (89.1s)\n"}
+,{"stream_name":"stdout","time":717.50866639,"data":"[6/6] Wide_Clin_Super \u0026 Compact heads done (26.4s)\n"}
+,{"stream_name":"stdout","time":717.713795958,"data":"[6/6] Wide_Clin_Super \u0026 Compact heads done (26.4s)\n"}
+,{"stream_name":"stdout","time":718.9407814,"data":"\n"}
+,{"stream_name":"stdout","time":718.940812964,"data":"Saved verified V13 PEAK-0.72+ submission.csv: shape=(6, 2) | elapsed=631.8s\n"}
+,{"stream_name":"stdout","time":718.941981912,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":718.942006537,"data":"4795cdeb28d919b0    1.000000\n"}
+,{"stream_name":"stdout","time":718.942011802,"data":"5cb6a749c9ebbc49    1.000000\n"}
+,{"stream_name":"stdout","time":718.94201637,"data":"615ce78eb40c918b    0.666667\n"}
+,{"stream_name":"stdout","time":718.942033189,"data":"6ce13da84ac72202    0.333333\n"}
+,{"stream_name":"stdout","time":718.942037117,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stdout","time":718.942040917,"data":"be3f914c85201df6    0.666667\n"}
+,{"stream_name":"stdout","time":719.143378194,"data":"\n"}
+,{"stream_name":"stdout","time":719.143409661,"data":"Saved verified V13 PEAK-0.72+ submission.csv: shape=(6, 2) | elapsed=631.8s\n"}
+,{"stream_name":"stdout","time":719.143414314,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":719.14341792,"data":"4795cdeb28d919b0    1.000000\n"}
+,{"stream_name":"stdout","time":719.143421362,"data":"5cb6a749c9ebbc49    1.000000\n"}
+,{"stream_name":"stdout","time":719.143424941,"data":"615ce78eb40c918b    0.666667\n"}
+,{"stream_name":"stdout","time":719.143428419,"data":"6ce13da84ac72202    0.333333\n"}
+,{"stream_name":"stdout","time":719.143431931,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stdout","time":719.143435549,"data":"be3f914c85201df6    0.666667\n"}
+,{"stream_name":"stdout","time":720.334306416,"data":"[ensemble] wrote blended submission rows 6 preview:\n"}
+,{"stream_name":"stdout","time":720.335308358,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":720.335335361,"data":"4795cdeb28d919b0    1.000000\n"}
+,{"stream_name":"stdout","time":720.335340757,"data":"5cb6a749c9ebbc49    1.000000\n"}
+,{"stream_name":"stdout","time":720.33534458,"data":"615ce78eb40c918b    0.666667\n"}
+,{"stream_name":"stdout","time":720.335348462,"data":"6ce13da84ac72202    0.333333\n"}
+,{"stream_name":"stdout","time":720.335352265,"data":"97cdfc22aa0886ca    0.333333\n"}
+,{"stream_name":"stderr","time":724.272269849,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":724.272314715,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":724.448451704,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":724.448482055,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":725.525372317,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":725.635205159,"data":"[NbConvertApp] Writing 329087 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":728.961497169,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":730.277087244,"data":"[NbConvertApp] Writing 1497574 bytes to __results__.html\n"}
+]

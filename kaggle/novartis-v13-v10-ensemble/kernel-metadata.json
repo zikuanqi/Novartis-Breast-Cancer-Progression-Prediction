@@ -1,0 +1,19 @@
+{
+  "id": "zikuanqi/novartis-v13-plus-v10-ensemble",
+  "title": "Novartis V13 plus V10 Ensemble",
+  "code_file": "submission.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "novartis-breastcancer"
+  ],
+  "dataset_sources": [
+    "leoprovorov/survivalpfn-v01-offline"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

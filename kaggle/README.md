@@ -76,6 +76,8 @@ kaggle competitions submissions -c novartis-breastcancer --format json
 - 对应 GPU kernel：`zikuanqi/novartis-peak-072-v13` version 1，COMPLETE，输出与 CPU 逐元素相同；无需再提交。
 - **当前首选 Final Submission：60299996（V13）**；另一份可在 60218699（v6）与 60244490（v10）中选。今天剩 2 次额度。
 
+**追加结果（2026-12-23 09:02 CST）**：新 kernel `zikuanqi/novartis-v13-plus-v10-ensemble`（注意实际 slug 为 `plus`）version 1 将 v10 与 V13 按组内 `0.75*rank(V13)+0.25*rank(v10)` 合成，提交 ref **60303649**，**Public LB 0.71**，低于纯 V13 的 0.72，不采用。今天已用 2 次额度（Lifetime=11），剩 1 次；最佳仍为 **60299996（V13，0.72）**。
+
 `v3_kernel_logs.txt` 保存了 v3 的完整 Kaggle 运行日志；`submissions_final.json` 是官方
 `kaggle competitions submissions --format json` 输出。Kaggle 规则自动保留 public 分数最高的
 两个提交作为 Final Submissions；这里应为 v1 和 v3。请勿把 v2 探针选为最终候选。
