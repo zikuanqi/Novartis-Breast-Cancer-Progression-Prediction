@@ -276,3 +276,9 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - version 1 注入位置导致断言行语法错误（未提交）；修正后 version 2 push，**可见测试集只有 3 个 trial 行，n_te1<60，适配分支不执行**（本地输出与 V13 trial probe 相同），因此在本机用全部 1146 行模拟该分支：115 个字段、矩阵有限、PCA 20维与 kNN 20邻居均正常。
 - 这次适配只在 hidden 测试 rerun 时触发（预计 ~346 个 trial）；等下一次额度重置后提交 trial-only，与 V13 trial baseline 的 Public LB 0.63 (C_trial≈0.76) 比较。若未超过，则丢弃；若提升，再构造保持 V13 registry 的完整候选。日志 `artifacts/v13_trial_knn_logs.txt` / `kaggle/submissions/v13_trial_knn_kernel_logs.txt`。
 - 2026-12-23 额度仍为 0（Lifetime=12）；本探针 kernel version 2 已完成，候选待提交。
+
+### K.9 2026-12-24 两次 trial 无监督适配探针（均无提升）
+
+- 08:00 CST 额度刷新；由于夜里 detached watcher 被系统回收，手动提交已完成的 `novartis-v13-trial-knn` v2，**ref 60363588，Public LB 0.63**（C_trial≈0.76），与 V13 trial baseline 无差异。15% kNN 平滑无效。
+- 第二笔额度提交新探针 `novartis-v13-trial-qnorm` v1（`ref 60365343`）：在 hidden trial 行上，将 `pw.clinical_fields` 中 57 个连续特征（registry train nunique>10）按 trial 内百分位映射到 registry 训练集的边际分位数分布；只改 wide 测试特征，其他组件保留原特征；registry 置0.5。**Public LB 0.63**，C_trial≈0.76，无提升。
+- 2026-12-24 已用2次，剩1次；Lifetime=14。结论：V13 trial 排名对简单 kNN 平滑或边际分位数对齐不敏感，这两种朴素 transductive adaptation 均未改善 trial；不应重复。公开榜上 0.77 AgingLab 仍无可读方法。下一方向需要针对 trial 的新有监督信号/更强域适配，而不是这些轻量后处理。

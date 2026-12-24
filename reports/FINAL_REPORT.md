@@ -354,3 +354,9 @@ kaggle competitions submit -c novartis-breastcancer `
 - 因此 V13 的 +0.01 总公榜提升来自 registry 半区（0.66→0.68），trial 仍停留在以 wide 为参照的约 0.76；`V13+v10` 集成（0.71）也说明旧 v10 会稀释 V13。下一步应围绕 trial 半区的新信号或比 V13 更强的 registry 模型。
 - 公开榜出现 `AgingLab.com` 0.77（17 次提交）；目前没有公开可读 Notebook/讨论说明其方法。其余队伍仍多为 0.72，需谨慎将其视作可能含 public LB 过拟合的结果，不据此宣称 0.77 可复现。
 - 2026-12-23 三次额度已用完（Lifetime=12）；下个额度周期需要新的、由试针指导的 trial 模型或 V13 registry 新模型。
+
+### 12.3 2026-12-24：两种 trial 无监督适配探针仍为 0.63
+
+- 08:00 UTC 额度恢复后，先提交 `novartis-v13-trial-knn` v2（ref **60363588**）：V13 trial 排名与无标签 trial 特征的 PCA20 + kNN20 邻居平均按85/15混合；Public LB **0.63**（trial≈0.76），无提升。
+- 再提交 `novartis-v13-trial-qnorm` v1（ref **60365343**）：对 hidden trial 把57个连续 wide clinical特征按trial内百分位映射到registry边际分位数分布；Public LB **0.63**，无提升。
+- 结论：简单 kNN 平滑和边际分位对齐均不能提升 trial；V13 trial 的 0.76 平台需要更强的方法。累计14次提交（2026-12-24 用2次，剩1次），最佳仍为 V13 ref 60299996 = 0.72。

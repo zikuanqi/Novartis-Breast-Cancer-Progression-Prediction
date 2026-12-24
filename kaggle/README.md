@@ -80,6 +80,12 @@ kaggle competitions submissions -c novartis-breastcancer --format json
 
 **2026-12-23 晚（第 3 次额度）**：trial-only 诊断 `novartis-v13-trial-probe` version 2（registry 置常数 0.5）提交 ref **60334076**，Public LB **0.63** ⇒ trial C≈0.76、registry C≈0.68。today 3/3 used，Lifetime=12。最佳仍为 60299996（V13，0.72）。新探针来自 `kaggle/novartis-v13-trial-probe/`（原 V13 + 置常数后处理）；log `submissions/v13_trial_probe_kernel_logs.txt`。
 
+## 2026-12-24 两次 trial 适配探针（均无提升）
+
+- `novartis-v13-trial-knn` v2：提交 ref **60363588**，Public LB **0.63**。
+- `novartis-v13-trial-qnorm` v1：提交 ref **60365343**，Public LB **0.63**。
+- 均为 trial-only 探针（registry=0.5），与 V13 trial baseline 0.63 相同。Lifetime=14，2026-12-24 用2次、剩1次；最佳仍为 V13 ref **60299996**、0.72。
+
 `v3_kernel_logs.txt` 保存了 v3 的完整 Kaggle 运行日志；`submissions_final.json` 是官方
 `kaggle competitions submissions --format json` 输出。Kaggle 规则自动保留 public 分数最高的
 两个提交作为 Final Submissions；这里应为 v1 和 v3。请勿把 v2 探针选为最终候选。
