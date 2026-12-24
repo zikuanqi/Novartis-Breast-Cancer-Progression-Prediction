@@ -360,3 +360,8 @@ kaggle competitions submit -c novartis-breastcancer `
 - 08:00 UTC 额度恢复后，先提交 `novartis-v13-trial-knn` v2（ref **60363588**）：V13 trial 排名与无标签 trial 特征的 PCA20 + kNN20 邻居平均按85/15混合；Public LB **0.63**（trial≈0.76），无提升。
 - 再提交 `novartis-v13-trial-qnorm` v1（ref **60365343**）：对 hidden trial 把57个连续 wide clinical特征按trial内百分位映射到registry边际分位数分布；Public LB **0.63**，无提升。
 - 结论：简单 kNN 平滑和边际分位对齐均不能提升 trial；V13 trial 的 0.76 平台需要更强的方法。累计14次提交（2026-12-24 用2次，剩1次），最佳仍为 V13 ref 60299996 = 0.72。
+
+### 12.4 更强 kNN：0.62，排除该方向
+
+- 用当日第3次额度提交 `novartis-v13-trial-knn-strong` v1（ref **60366887**）：trial 排名改为 0.60*自身 + 0.40*20邻居平均；Public LB **0.62**，trial C≈0.74，低于 baseline 0.76。因此 kNN 平滑从“没有显示提升”变成“明确伤害”，放弃。
+- 截至 2026-12-24 10:15 CST 累计15次提交，当日3次已用完；最佳仍为 V13 ref 60299996 = 0.72。公开榜仍为 AgingLab.com 0.79、NTNU_AI_Lab_Yu 0.74，无公开方法。

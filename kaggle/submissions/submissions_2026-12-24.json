@@ -1,6 +1,15 @@
 ﻿Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.5), please consider upgrading to the latest version (2.2.6)
 [
   {
+    "ref": 60366887,
+    "fileName": "submission.csv",
+    "date": "2026-12-24T02:00:09.483000",
+    "description": "diagnostic: V13 trial-only kNN smoothing alpha=0.40; registry constant 0.5",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.62",
+    "privateScore": ""
+  },
+  {
     "ref": 60365343,
     "fileName": "submission.csv",
     "date": "2026-12-24T01:27:23.643000",

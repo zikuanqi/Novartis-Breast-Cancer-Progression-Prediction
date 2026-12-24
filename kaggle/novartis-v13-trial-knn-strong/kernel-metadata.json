@@ -1,0 +1,19 @@
+{
+  "id": "zikuanqi/novartis-v13-trial-knn-strong",
+  "title": "Novartis V13 Trial KNN Strong",
+  "code_file": "novartis-v13-trial-knn-strong.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "novartis-breastcancer"
+  ],
+  "dataset_sources": [
+    "leoprovorov/survivalpfn-v01-offline"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}
