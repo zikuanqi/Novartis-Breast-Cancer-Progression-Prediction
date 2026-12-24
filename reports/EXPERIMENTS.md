@@ -282,3 +282,9 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 08:00 CST 额度刷新；由于夜里 detached watcher 被系统回收，手动提交已完成的 `novartis-v13-trial-knn` v2，**ref 60363588，Public LB 0.63**（C_trial≈0.76），与 V13 trial baseline 无差异。15% kNN 平滑无效。
 - 第二笔额度提交新探针 `novartis-v13-trial-qnorm` v1（`ref 60365343`）：在 hidden trial 行上，将 `pw.clinical_fields` 中 57 个连续特征（registry train nunique>10）按 trial 内百分位映射到 registry 训练集的边际分位数分布；只改 wide 测试特征，其他组件保留原特征；registry 置0.5。**Public LB 0.63**，C_trial≈0.76，无提升。
 - 2026-12-24 已用2次，剩1次；Lifetime=14。结论：V13 trial 排名对简单 kNN 平滑或边际分位数对齐不敏感，这两种朴素 transductive adaptation 均未改善 trial；不应重复。公开榜上 0.77 AgingLab 仍无可读方法。下一方向需要针对 trial 的新有监督信号/更强域适配，而不是这些轻量后处理。
+
+### K.10 2026-12-24 09:43 公开榜：前两名已到 0.79 / 0.74
+
+- 最新快照（3,410 队）：`AgingLab.com` **0.79**（18 次提交，2026-12-23 11:11 UTC），`NTNU_AI_Lab_Yu`（andy32252）**0.74**（18 次提交），其后 0.72。
+- 检查了 `aginglab2030`、`sungwon`、`andy32252` 的公开 Notebook/Dataset 搜索结果：均未发现公开 Notebook 或 Dataset；Kaggle 搜索也无 0.74/0.79 的方法讨论或可复现代码。因此这两队的高分说明 0.72 平台并非终点，但具体方法目前不可查。
+- 我们的 0.72（V13）仍保持为可复现最高公开配方结果；Trial 无监督 kNN/qnorm 探针均未提高显示分。今日还剩1次额度，没有比已测方案更有依据的 trial 候选；不盲目消耗。
