@@ -293,3 +293,9 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 
 - 用 2026-12-24 最后1次额度提交 `novartis-v13-trial-knn-strong` v1（`ref 60366887`）：与 trial-kNN 相同，但 trial 预测改为 `0.60*self + 0.40*邻居平均`。Public LB **0.62**（trial C≈0.74），低于 baseline 0.63（≈0.76）。
 - 结论：kNN 平滑在更强权重下明确伤害 trial 排序；15%权重时0.63未提升，40%时0.62下降。**完全放弃该方向**。当日3次额度用完（Lifetime=15）；最佳仍为 V13 ref 60299996 = 0.72。
+
+### K.12 待验证的新公开后继：hanifnoerrofiq Clinical Cox + Comparable Pairs
+
+- 2026-12-24 白天发现公开 Apache-2.0 Notebook `hanifnoerrofiq/novartis-clinical-cox-comparable-pairs`（2026-12-23 晚更新，17 票），是 V13 的后继实现：保留 V13 七类模型并在每个 study 内混合自身与其他 study 的配方、shared treatment history、pairwise comparable pairs 与 interval hazard。
+- 它没有在 markdown 中声称数值 LB；我们把它原样复制到 `kaggle/novartis-clinical-cox-pairs/submission.ipynb`，独立 kernel `zikuanqi/novartis-clinical-cox-comparable-pairs` version 1（CPU，需 competition + SurvivalPFN 离线 dataset）。10:23 CST 已 `RUNNING`（默认 probit_repeats=10, hazard_repeats=5，预计更久）。
+- 仅作为未证实 challenger；即使运行成功，也需要在下一额度周期通过实际 LB 验证，不能先声称优于0.72。本地 `final_weights.json` 与 V13 最佳提交不变。
