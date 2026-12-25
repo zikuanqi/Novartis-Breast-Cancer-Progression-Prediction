@@ -299,3 +299,8 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - 2026-12-24 白天发现公开 Apache-2.0 Notebook `hanifnoerrofiq/novartis-clinical-cox-comparable-pairs`（2026-12-23 晚更新，17 票），是 V13 的后继实现：保留 V13 七类模型并在每个 study 内混合自身与其他 study 的配方、shared treatment history、pairwise comparable pairs 与 interval hazard。
 - 它没有在 markdown 中声称数值 LB；我们把它原样复制到 `kaggle/novartis-clinical-cox-pairs/submission.ipynb`，独立 kernel `zikuanqi/novartis-clinical-cox-comparable-pairs` version 1（CPU，需 competition + SurvivalPFN 离线 dataset）。10:23 CST 已 `RUNNING`（默认 probit_repeats=10, hazard_repeats=5，预计更久）。
 - **已完成**：kernel 于 2026-12-24 10:39 CST COMPLETE；输出 `submission.csv` 6 行、205字节，通过 `check_submission.py`（USUBJID/prediction，数值有限）。日志无 Traceback，最终 `Saved 6 predictions.`。可见 6 行排名和 V13 相同（占位样本不能区分）。**仍需下一额度周期实际提交以验证 LB**，不能先声称优于0.72；本地 V13 最佳提交不变。日志：`artifacts/clinical_cox_pairs_logs.txt`、`kaggle/submissions/clinical_cox_pairs_kernel_logs.txt`。
+
+### K.13 2026-12-25 提交结果：challenger 为 0.71，仍保留 V13
+
+- 08:05 CST 额度重置后提交 `novartis-clinical-cox-comparable-pairs` v1，**ref 60415412，Public LB 0.71**，低于 V13 的 0.72；不采用。
+- 2026-12-25 当前剩2次额度（Lifetime=16）。隔夜公开榜：AgingLab 0.79、ClawSingularity 0.78、NTNU_AI_Lab_Yu 0.76，随后 Massimiliano Pianges/ukiyois/Sumi 0.73；仍没有可读的公开方法说明。

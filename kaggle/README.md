@@ -88,6 +88,11 @@ kaggle competitions submissions -c novartis-breastcancer --format json
 
 **第3次额度**：`novartis-v13-trial-knn-strong` v1（trial 40% kNN 平滑）提交 ref **60366887**，Public LB **0.62**，低于 baseline，确认 kNN 平滑伤害 trial。Lifetime=15，当日3次用完；最佳不变 **60299996 = 0.72**。
 
+## 2026-12-25：公开临床 Cox 后继方案实测 0.71
+
+- kernel `novartis-clinical-cox-comparable-pairs` v1（重新推送后的实际 slug 见 kaggle 页面）提交 **ref 60415412，Public LB 0.71**，低于 V13（60299996，0.72），不采用。
+- 2026-12-25 用1次额度（Lifetime=16），剩2次；当前最佳仍为 V13 ref **60299996**。
+
 `v3_kernel_logs.txt` 保存了 v3 的完整 Kaggle 运行日志；`submissions_final.json` 是官方
 `kaggle competitions submissions --format json` 输出。Kaggle 规则自动保留 public 分数最高的
 两个提交作为 Final Submissions；这里应为 v1 和 v3。请勿把 v2 探针选为最终候选。

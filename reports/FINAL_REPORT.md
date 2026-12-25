@@ -365,3 +365,8 @@ kaggle competitions submit -c novartis-breastcancer `
 
 - 用当日第3次额度提交 `novartis-v13-trial-knn-strong` v1（ref **60366887**）：trial 排名改为 0.60*自身 + 0.40*20邻居平均；Public LB **0.62**，trial C≈0.74，低于 baseline 0.76。因此 kNN 平滑从“没有显示提升”变成“明确伤害”，放弃。
 - 截至 2026-12-24 10:15 CST 累计15次提交，当日3次已用完；最佳仍为 V13 ref 60299996 = 0.72。公开榜仍为 AgingLab.com 0.79、NTNU_AI_Lab_Yu 0.74，无公开方法。
+
+### 12.5 2026-12-25：公开临床 Cox 后继方案实测 0.71
+
+- 复跑并实际提交 `hanifnoerrofiq/novartis-clinical-cox-comparable-pairs` 的独立版本（kernel `zikuanqi/novartis-clinical-cox-comparable-pairs` v1），**ref 60415412，Public LB 0.71**，低于 V13 的 0.72；弃用，V13 仍为最佳。
+- 累计16次提交，2026-12-25 已用1次、剩2次。公开榜出现 ClawSingularity 0.78、NTNU_AI_Lab_Yu 0.76，但均无公开可读实现。
