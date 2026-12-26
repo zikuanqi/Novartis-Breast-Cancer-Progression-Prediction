@@ -93,6 +93,11 @@ kaggle competitions submissions -c novartis-breastcancer --format json
 - kernel `novartis-clinical-cox-comparable-pairs` v1（重新推送后的实际 slug 见 kaggle 页面）提交 **ref 60415412，Public LB 0.71**，低于 V13（60299996，0.72），不采用。
 - 2026-12-25 用1次额度（Lifetime=16），剩2次；当前最佳仍为 V13 ref **60299996**。
 
+## 2026-12-26：two-gains stacked 复跑 0.72
+
+- `novartis-two-gains-stacked` v1 完成（`TabPFN used: True`），提交 ref **60468957**，Public LB **0.72**，与 V13 持平。隐藏重跑约40+分钟。
+- 2026-12-26 用1次、剩2次，Lifetime=17；最佳仍为 V13 ref **60299996**。
+
 `v3_kernel_logs.txt` 保存了 v3 的完整 Kaggle 运行日志；`submissions_final.json` 是官方
 `kaggle competitions submissions --format json` 输出。Kaggle 规则自动保留 public 分数最高的
 两个提交作为 Final Submissions；这里应为 v1 和 v3。请勿把 v2 探针选为最终候选。

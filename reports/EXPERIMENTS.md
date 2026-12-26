@@ -304,3 +304,9 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 
 - 08:05 CST 额度重置后提交 `novartis-clinical-cox-comparable-pairs` v1，**ref 60415412，Public LB 0.71**，低于 V13 的 0.72；不采用。
 - 2026-12-25 当前剩2次额度（Lifetime=16）。隔夜公开榜：AgingLab 0.79、ClawSingularity 0.78、NTNU_AI_Lab_Yu 0.76，随后 Massimiliano Pianges/ukiyois/Sumi 0.73；仍没有可读的公开方法说明。
+
+### K.14 2026-12-26：公开 two-gains stacked 复跑得 0.72
+
+- 用 `prvsiyan` 的公开 rank-1 权重（70%）+ `AlekseiProvorov` 的 PFS time model（30%）组成 `novartis-two-gains-stacked` v1；正确挂载 SurvivalPFN、TabPFN offline wheels 和 `prior-labsai/tabpfn-v2-models/Other/default/1`。可见集运行 33 分钟，`TabPFN used: True`，输出有效。
+- 提交 **ref 60468957，Public LB 0.72**，与 V13 持平；隐藏重跑约耗费 40+分钟，2026-12-26 16:04 CST 才 COMPLETE。无法超过 V13，保留 V13 为最佳。
+- 2026-12-26 用1次、剩2次，Lifetime=17。公开榜上午已升至 AgingLab 0.82、M_K_ 0.81、NTNU_AI_Lab_Yu 0.80，相关方法仍不可读。

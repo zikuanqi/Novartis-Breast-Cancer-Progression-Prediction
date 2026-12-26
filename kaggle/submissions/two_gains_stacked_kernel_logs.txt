@@ -1,0 +1,27 @@
+[{"stream_name":"stderr","time":6.360317411,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.360483081,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.360489461,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.360492021,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.905879439,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.9059257590000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.905931158,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.905934909,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.649104798,"data":"1,146 training patients, 606 progressed; test patients by study type {1: 3, 2: 3}\n"}
+,{"stream_name":"stdout","time":448.747246104,"data":"seven rankers fitted, 432 s\n"}
+,{"stream_name":"stdout","time":457.052581248,"data":"block K: 6 members, 5 s\n"}
+,{"stream_name":"stdout","time":463.037307202,"data":"block W: 5 members, 6 s\n"}
+,{"stream_name":"stdout","time":474.390983059,"data":"block P: 9 members, 11 s\n"}
+,{"stream_name":"stdout","time":474.399799209,"data":"all models fitted, 458 s\n"}
+,{"stream_name":"stdout","time":1963.163084016,"data":"6 predictions saved; TabPFN used: True\n"}
+,{"stream_name":"stdout","time":1963.163300586,"data":"average rank shift against the seven-ranker blend: {'trial': 0.0, 'registry': 0.0}\n"}
+,{"stream_name":"stderr","time":1968.10998892,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1968.11002933,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1968.25015306,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1968.25019271,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1969.322944279,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1969.396121459,"data":"[NbConvertApp] Writing 222472 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1972.219861235,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1973.109979335,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":1973.110018765,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1973.110248365,"data":"[NbConvertApp] Writing 951899 bytes to __results__.html\n"}
+]

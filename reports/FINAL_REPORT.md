@@ -370,3 +370,8 @@ kaggle competitions submit -c novartis-breastcancer `
 
 - 复跑并实际提交 `hanifnoerrofiq/novartis-clinical-cox-comparable-pairs` 的独立版本（kernel `zikuanqi/novartis-clinical-cox-comparable-pairs` v1），**ref 60415412，Public LB 0.71**，低于 V13 的 0.72；弃用，V13 仍为最佳。
 - 累计16次提交，2026-12-25 已用1次、剩2次。公开榜出现 ClawSingularity 0.78、NTNU_AI_Lab_Yu 0.76，但均无公开可读实现。
+
+### 12.6 2026-12-26：two-gains stacked 复跑得 0.72
+
+- 复现 `siemmebrahtu/novartis-lb-0-72-13th-two-gains-stacked`：prvsiyan 公开 rank-1 权重（70%）+ AlekseiProvorov PFS time model（30%）。kernel `zikuanqi/novartis-two-gains-stacked` v1 COMPLETE，TabPFN used True，输出有效。
+- 提交 ref **60468957**，Public LB **0.72**，与 V13 持平；隐藏重跑约40+分钟后评分完成。当前最佳仍是 V13 ref 60299996（0.72）。累计17次提交、2026-12-26 剩2次额度。公开榜当前 AgingLab 0.82、M_K_ 0.81、NTNU 0.80，均无公开可复现方法。

@@ -1,0 +1,156 @@
+﻿Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.5), please consider upgrading to the latest version (2.2.6)
+[
+  {
+    "ref": 60468957,
+    "fileName": "submission.csv",
+    "date": "2026-12-26T00:23:53.470000",
+    "description": "challenger: two-gains stacked (prvsiyan rank weights 70% + AlekseiProvorov PFS time 30%)",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.72",
+    "privateScore": ""
+  },
+  {
+    "ref": 60415412,
+    "fileName": "submission.csv",
+    "date": "2026-12-25T00:05:26.310000",
+    "description": "challenger: public clinical Cox + comparable pairs + shared treatment history (V13 follow-up)",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60366887,
+    "fileName": "submission.csv",
+    "date": "2026-12-24T02:00:09.483000",
+    "description": "diagnostic: V13 trial-only kNN smoothing alpha=0.40; registry constant 0.5",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.62",
+    "privateScore": ""
+  },
+  {
+    "ref": 60365343,
+    "fileName": "submission.csv",
+    "date": "2026-12-24T01:27:23.643000",
+    "description": "diagnostic: V13 trial-only quantile-aligned wide-test features; registry constant 0.5",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.63",
+    "privateScore": ""
+  },
+  {
+    "ref": 60363588,
+    "fileName": "submission.csv",
+    "date": "2026-12-24T00:51:20.290000",
+    "description": "diagnostic: V13 trial-only kNN-smoothed probe; registry constant 0.5",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.63",
+    "privateScore": ""
+  },
+  {
+    "ref": 60334076,
+    "fileName": "submission.csv",
+    "date": "2026-12-23T12:32:18.690000",
+    "description": "diagnostic: V13 trial-only probe; registry constant 0.5",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.63",
+    "privateScore": ""
+  },
+  {
+    "ref": 60303649,
+    "fileName": "submission.csv",
+    "date": "2026-12-23T00:41:31.387000",
+    "description": "V13 Peak-072 + own v10: 75/25 within-study rank ensemble",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60299996,
+    "fileName": "submission.csv",
+    "date": "2026-12-23T00:00:44.057000",
+    "description": "V13 peak-072 reproduced (CPU, SurvPFN enabled): public 0.72 recipe",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.72",
+    "privateScore": ""
+  },
+  {
+    "ref": 60244490,
+    "fileName": "submission.csv",
+    "date": "2026-12-22T00:26:25.493000",
+    "description": "v10: registry CV blend; trial 50% kaliden_wide + 50% Cao six-family (balanced measured trial winners)",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60243643,
+    "fileName": "submission.csv",
+    "date": "2026-12-22T00:12:24.820000",
+    "description": "v8 diagnostic: trial=70% wide + 20% hz_clin + 10% hz_meas; registry constant",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.62",
+    "privateScore": ""
+  },
+  {
+    "ref": 60242482,
+    "fileName": "submission.csv",
+    "date": "2026-12-22T00:02:46.157000",
+    "description": "v7: simpler 0.60 gap + 0.40 PJW horizon registry blend; trial kaliden_wide",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60218699,
+    "fileName": "submission.csv",
+    "date": "2026-12-21T12:21:15.060000",
+    "description": "v6: registry CV blend; trial pure measured-wide winner (trial C~0.76)",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60218517,
+    "fileName": "submission.csv",
+    "date": "2026-12-21T12:16:09.877000",
+    "description": "v5 diagnostic: wide-only trial probe; registry constant",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.63",
+    "privateScore": ""
+  },
+  {
+    "ref": 60218360,
+    "fileName": "submission.csv",
+    "date": "2026-12-21T12:11:56.893000",
+    "description": "v4: registry CV blend + trial hedge (CAO 65% + Kaliden wide 35%)",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60149727,
+    "fileName": "submission.csv",
+    "date": "2026-12-20T05:30:44.973000",
+    "description": "v3: study-specific blend; CAO trial ensemble, CV-selected registry ensemble",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  },
+  {
+    "ref": 60149465,
+    "fileName": "submission.csv",
+    "date": "2026-12-20T05:22:48.827000",
+    "description": "v2 diagnostic: trial half only; registry constant",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.62",
+    "privateScore": ""
+  },
+  {
+    "ref": 60149145,
+    "fileName": "submission.csv",
+    "date": "2026-12-20T05:15:26.310000",
+    "description": "v1: 4-member domain-stable rank ensemble; CV 0.65869",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.71",
+    "privateScore": ""
+  }
+]
