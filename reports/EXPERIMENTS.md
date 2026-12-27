@@ -314,5 +314,5 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 ### K.15 2026-12-27：公开 0.73 配方复跑成功（新最佳）
 
 - 发现公开 `kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe`（Apache-2.0），是 V13 的两阶段排名集成扩展，公开作者报告 LB 0.73。用 `kaggle kernels pull -m` 获取精确附件引用（SurvivalPFN、TabPFN offline wheels、`prior-labsai/tabpfn-v2-models/Other/default/1`），建立独立 kernel `zikuanqi/novartis-073-recipe` v1。2026-12-27 08:11 CST 前 COMPLETE，输出6行合法 `submission.csv`。
-- 08:13 CST 提交 **ref 60525037**，隐藏测试重跑后于 09:21 CST COMPLETE：**Public LB = 0.73**。超过 V13（60299996，0.72），成为新的实际最佳。累计19次提交，2026-12-27 已用1次，剩2次。
+- 08:13 CST 提交 **ref 60525037**，隐藏测试重跑后于 09:21 CST COMPLETE：**Public LB = 0.73**。超过 V13（60299996，0.72），成为新的实际最佳。累计18次提交，2026-12-27 已用1次，剩2次。
 - 同时已建立第二个公开候选 `kozykappa/day-99-a-second-opinion-beyond-0-73` 的独立 kernel `zikuanqi/novartis-beyond-073` v1（trial correlation shrinkage 85/15 + registry refinement）；截至09:21仍 RUNNING，未提交。

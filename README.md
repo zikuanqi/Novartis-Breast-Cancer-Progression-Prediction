@@ -12,7 +12,7 @@
 
 ---
 
-> **最新（2026-12-27）：Public LB = 0.73。** 新的公开 Apache-2.0 **Clinical Cox + 7-ranker two-stage recipe**（`kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe`）已独立复跑并提交，提交 **ref 60525037**，`zikuanqi/novartis-073-recipe` version 1，Public LB **0.73**（COMPLETE）。这超过此前 V13 的 0.72；以下较早的 2026-12-24 快照记录仍保留作历史。今日累计19次提交、剩2次额度；另一个公开 beyond-0.73 候选仍在运行。
+> **最新（2026-12-27）：Public LB = 0.73。** 新的公开 Apache-2.0 **Clinical Cox + 7-ranker two-stage recipe**（`kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe`）已独立复跑并提交，提交 **ref 60525037**，`zikuanqi/novartis-073-recipe` version 1，Public LB **0.73**（COMPLETE）。这超过此前 V13 的 0.72；以下较早的 2026-12-24 快照记录仍保留作历史。今日累计18次提交、剩2次额度；另一个公开 beyond-0.73 候选仍在运行。
 
 ## 1. Task and metric / 任务与指标
 

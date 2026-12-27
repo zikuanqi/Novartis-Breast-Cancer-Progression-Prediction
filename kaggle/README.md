@@ -101,7 +101,7 @@ kaggle competitions submissions -c novartis-breastcancer --format json
 ## 2026-12-27：新最佳 Public LB 0.73
 
 - `novartis-073-recipe` v1（公开 `kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe` 的独立复跑；two-stage 7-ranker 集成，附 SurvivalPFN + TabPFN 附件）提交 **ref 60525037**，Public LB **0.73**。10:13 UTC 创建，隐藏重跑后 09:21 CST 评分完成。
-- 累计19次提交；2026-12-27 用1次、剩2次。当前首选 **60299996（0.72）为旧最佳，优先保留 60525037（0.73）**。`novartis-beyond-073` 正在运行，待验证。
+- 累计18次提交；2026-12-27 用1次、剩2次。当前首选 **60299996（0.72）为旧最佳，优先保留 60525037（0.73）**。`novartis-beyond-073` 正在运行，待验证。
 
 `v3_kernel_logs.txt` 保存了 v3 的完整 Kaggle 运行日志；`submissions_final.json` 是官方
 `kaggle competitions submissions --format json` 输出。Kaggle 规则自动保留 public 分数最高的
