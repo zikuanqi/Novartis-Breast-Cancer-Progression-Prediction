@@ -375,3 +375,8 @@ kaggle competitions submit -c novartis-breastcancer `
 
 - 复现 `siemmebrahtu/novartis-lb-0-72-13th-two-gains-stacked`：prvsiyan 公开 rank-1 权重（70%）+ AlekseiProvorov PFS time model（30%）。kernel `zikuanqi/novartis-two-gains-stacked` v1 COMPLETE，TabPFN used True，输出有效。
 - 提交 ref **60468957**，Public LB **0.72**，与 V13 持平；隐藏重跑约40+分钟后评分完成。当前最佳仍是 V13 ref 60299996（0.72）。累计17次提交、2026-12-26 剩2次额度。公开榜当前 AgingLab 0.82、M_K_ 0.81、NTNU 0.80，均无公开可复现方法。
+
+### 12.7 2026-12-27：公开 0.73 配方复跑，Public LB = 0.73 新最佳
+
+- 复现 `kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe`（Apache-2.0），在 V13 七类模型基础上做 two-stage 排名集成。独立 kernel `zikuanqi/novartis-073-recipe` v1（挂载 SurvivalPFN、TabPFN offline wheels、`prior-labsai/tabpfn-v2-models/Other/default/1`）COMPLETE，输出合法。
+- 提交 **ref 60525037，Public LB 0.73**（COMPLETE，2026-12-27 09:21 CST），超过 V13 的 0.72，成为新最佳。累计19次提交；当日用1次、剩2次。第二个 `kozykappa/day-99-a-second-opinion-beyond-0-73` 独立 kernel `novartis-beyond-073` 仍 RUNNING，待验证。
