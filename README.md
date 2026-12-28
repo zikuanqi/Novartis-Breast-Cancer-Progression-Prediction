@@ -12,7 +12,7 @@
 
 ---
 
-> **最新（2026-12-27）：Public LB = 0.73。** 新的公开 Apache-2.0 **Clinical Cox + 7-ranker two-stage recipe**（`kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe`）已独立复跑并提交，提交 **ref 60525037**，`zikuanqi/novartis-073-recipe` version 1，Public LB **0.73**（COMPLETE）。这超过此前 V13 的 0.72；以下较早的 2026-12-24 快照记录仍保留作历史。今日累计18次提交、剩2次额度；另一个公开 beyond-0.73 候选仍在运行。
+> **最新（2026-12-28）：Public LB = 0.73（并列最佳）。** 公开 Apache-2.0 的 Clinical Cox + 7-ranker two-stage recipe（kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe）独立复跑并提交，首选 **ref 60525037**（zikuanqi/novartis-073-recipe v1）Public LB **0.73**；第二个独立公开候选 beyond-073（ref 60610586，zikuanqi/novartis-beyond-073 v1）也实测 0.73，并列备选。累计19次实际提交，2026-12-28 用1次、剩2次额度。公开榜首 AgingLab.com / NTNU_AI_Lab_Yu 为0.83，但无公开可复现方法。以下较早快照保留作历史。
 
 ## 1. Task and metric / 任务与指标
 
