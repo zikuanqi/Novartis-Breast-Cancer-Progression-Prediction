@@ -1,0 +1,55 @@
+[{"stream_name":"stderr","time":11.442035805,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.442155968,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.442163495,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.442167947,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.40112609,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.401167557,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.401173437,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.401177732,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.48325681,"data":"1,146 training patients, 606 progressed; test patients by study type {1: 3, 2: 3}\n"}
+,{"stream_name":"stdout","time":21.632256635,"data":"506 columns in 1.0 s, 363 usable; menus: {'CORE': 225, 'NOSCHED': 352, 'PP': 75, 'PPR': 79, 'PPRS': 99, 'TRIAL': 93}\n"}
+,{"stream_name":"stdout","time":23.927267642,"data":"{'DOM': (1146, 94), 'V1': (1146, 348), 'WIDE': (1146, 387)}\n"}
+,{"stream_name":"stdout","time":30.17667642,"data":"Verified submission.csv for 6 patients\n"}
+,{"stream_name":"stdout","time":33.099108974,"data":"Starting panel\n"}
+,{"stream_name":"stdout","time":42.203919293,"data":"Starting trio\n"}
+,{"stream_name":"stdout","time":105.773051076,"data":"Starting cox\n"}
+,{"stream_name":"stdout","time":106.064214002,"data":"Starting cox_opponents\n"}
+,{"stream_name":"stdout","time":106.384026248,"data":"Starting pairs_balanced\n"}
+,{"stream_name":"stdout","time":108.220354832,"data":"Starting by_year\n"}
+,{"stream_name":"stdout","time":109.466812627,"data":"Starting pfn\n"}
+,{"stream_name":"stdout","time":112.773486315,"data":"Starting probit\n"}
+,{"stream_name":"stdout","time":664.875508373,"data":"Starting hazard\n"}
+,{"stream_name":"stdout","time":802.264834688,"data":"Starting pair_cox\n"}
+,{"stream_name":"stdout","time":802.376521437,"data":"Starting pair_trees\n"}
+,{"stream_name":"stdout","time":803.090271642,"data":"Starting wide_days\n"}
+,{"stream_name":"stdout","time":808.126829267,"data":"Starting few_days\n"}
+,{"stream_name":"stdout","time":816.892562026,"data":"Starting more_days\n"}
+,{"stream_name":"stdout","time":828.196585887,"data":"Starting few_pairs\n"}
+,{"stream_name":"stdout","time":876.889581092,"data":"Verified submission.csv for 6 patients\n"}
+,{"stream_name":"stdout","time":920.698555434,"data":"Verified submission.csv for 6 patients\n"}
+,{"stream_name":"stdout","time":939.266542098,"data":"block K: 6 members, 9 s\n"}
+,{"stream_name":"stdout","time":949.548809586,"data":"block W: 5 members, 10 s\n"}
+,{"stream_name":"stdout","time":1160.954252768,"data":"TabPFN member 1 complete\n"}
+,{"stream_name":"stdout","time":1263.860532003,"data":"TabPFN member 2 complete\n"}
+,{"stream_name":"stdout","time":1422.014033127,"data":"TabPFN member 3 complete\n"}
+,{"stream_name":"stdout","time":1581.621386893,"data":"TabPFN member 4 complete\n"}
+,{"stream_name":"stdout","time":1791.339647426,"data":"TabPFN member 5 complete\n"}
+,{"stream_name":"stdout","time":1897.70054836,"data":"TabPFN member 6 complete\n"}
+,{"stream_name":"stdout","time":2060.908279849,"data":"TabPFN member 7 complete\n"}
+,{"stream_name":"stdout","time":2222.022244438,"data":"TabPFN member 8 complete\n"}
+,{"stream_name":"stdout","time":2709.890199873,"data":"TabPFN member 9 complete\n"}
+,{"stream_name":"stdout","time":2918.661743926,"data":"step_H L 3 0 0.000 0.000 0.000 0.0000 too few patients\n"}
+,{"stream_name":"stdout","time":2918.699527803,"data":"Verified submission.csv for 6 patients\n"}
+,{"stream_name":"stdout","time":3134.052690953,"data":"Registry mean absolute shift in places 0.0\n"}
+,{"stream_name":"stdout","time":3134.052734741,"data":"Verified submission.csv for 6 patients\n"}
+,{"stream_name":"stdout","time":3134.054223453,"data":"Final routes {'trial': 'trial mix (see step_H)', 'registry': 'registry mix'}\n"}
+,{"stream_name":"stdout","time":3134.054257862,"data":"Verified submission.csv for 6 patients\n"}
+,{"stream_name":"stderr","time":3141.244625693,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3141.244698146,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3141.506633338,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3141.506699426,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3142.895602087,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3143.02060751,"data":"[NbConvertApp] Writing 193908 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3146.751665654,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3148.497308202,"data":"[NbConvertApp] Writing 1075325 bytes to __results__.html\n"}
+]

@@ -380,3 +380,9 @@ kaggle competitions submit -c novartis-breastcancer `
 
 - 复现 `kalidenaiarys/novartis-clinical-cox-7-ranker-0-73-recipe`（Apache-2.0），在 V13 七类模型基础上做 two-stage 排名集成。独立 kernel `zikuanqi/novartis-073-recipe` v1（挂载 SurvivalPFN、TabPFN offline wheels、`prior-labsai/tabpfn-v2-models/Other/default/1`）COMPLETE，输出合法。
 - 提交 **ref 60525037，Public LB 0.73**（COMPLETE，2026-12-27 09:21 CST），超过 V13 的 0.72，成为新最佳。累计18次提交；当日用1次、剩2次。第二个 `kozykappa/day-99-a-second-opinion-beyond-0-73` 独立 kernel `novartis-beyond-073` 仍 RUNNING，待验证。
+
+
+### 12.8 2026-12-28：beyond-073 完成，同样得 0.73
+
+- novartis-beyond-073 v1 最终 COMPLETE，输出通过格式校验；提交 ref 60610586，Public LB 0.73，与最佳 60525037 持平，未超过。累计19次提交，2026-12-28 用1次、剩2次。
+- 当前首选仍 60525037（0.73），60610586 为并列备选。公开榜首升至0.83（AgingLab、NTNU_AI_Lab_Yu），无公开可复现方法。

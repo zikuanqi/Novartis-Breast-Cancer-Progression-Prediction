@@ -114,3 +114,8 @@ kaggle competitions submissions -c novartis-breastcancer --format json
 - Kaggle 运行环境为 Python 3.13.18；numpy 2.1.3、pandas 2.3.3、scipy 1.16.3、scikit-learn 1.6.1、CatBoost 1.2.10、XGBoost 3.4.1。
 - 官方数据挂载在 `/kaggle/input/competitions/novartis-breastcancer`（注意本项目最终的 `find_data_root()` 同时检查该路径、旧路径以及 `/kaggle/input` 下的递归搜索结果）。
 - `/kaggle/working` 可写；CPU 无网任务可正常运行。
+
+
+## 2026-12-28：beyond-073 得 0.73，与最佳持平
+
+- novartis-beyond-073 v1 COMPLETE、输出合法，提交 ref 60610586，Public LB 0.73，与 60525037 持平；首选仍 60525037，60610586 为并列备选。2026-12-28 用1次、剩2次，Lifetime=19。日志 novartis_beyond_073_kernel_logs.txt、submit_novartis_beyond_073.log。
