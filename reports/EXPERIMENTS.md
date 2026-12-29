@@ -323,3 +323,10 @@ UTC 日期重置后（北京时间 2026-12-21 20:09），额度恢复 3 次。�
 - `zikuanqi/novartis-beyond-073` v1 最终 COMPLETE（可见集约52分钟，日志 Verified submission.csv for 6 patients）；输出通过格式校验。
 - 2026-12-28 19:08 CST 提交 ref 60610586；20:05 CST COMPLETE：Public LB = 0.73，与 kalidenaiarys 0.73 recipe（ref 60525037）持平，未超过。
 - 2026-12-28 用1次额度、剩2次，Lifetime=19。当前首选仍 60525037；60610586 为并列备选。公开榜首：AgingLab 0.83、NTNU_AI_Lab_Yu 0.83、M_K 0.82。
+
+
+### K.17 2026-12-29：0.80+ 公开 Notebook 是明确的 public-LB 过拟合实验，不能作为最终候选
+
+- 新公开 `kalidenaiarys/novartis-clinical-cox-the-0-80-lb-experiment`、`kozykappa/breasts-hope-public-mirror-chasing-0-80` 都引用 `ukiyois` 的 LB 0.80 配方，使用304个历史公榜读数、重建公开模型并采样与 public split 分数一致的患者排序；正文明确写 **public leaderboard experiment only / keep this out of final two / higher score gives no assurance on private**。
+- 因此没有复现或提交这些0.80+实验。它们是利用公榜反馈的过拟合沙盒，不是可外推的合法模型提升；当前可验证、面向 private 的最佳仍为 Public LB 0.73（ref60525037；并列60610586）。
+- 另有社区讨论指出0.80+/CV0.63差距可能来自 trial 小样本 public split 过拟合或可能的 trial 侧数据泄漏； organizers 尚未确认。我们不去追不可复现的公榜噪声或疑似泄漏，持续保持可复现记录。
